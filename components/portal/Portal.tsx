@@ -90,7 +90,7 @@ async function enviarArquivo(ferramenta: string, arq: File, avisar: (a: Andament
 }
 const maiusculaInicial = (t: string) => (t ? t[0].toUpperCase() + t.slice(1) : t)
 
-export default function Portal() {
+export default function Portal({ comIA = false }: { comIA?: boolean }) {
   const [fase, setFase] = useState<'carregando' | 'entrada' | 'painel' | 'fora'>('carregando')
   const [estado, setEstado] = useState<Estado | null>(null)
   const [aviso, setAviso] = useState('')
@@ -129,7 +129,7 @@ export default function Portal() {
         {fase === 'painel' && estado && (
           estado.usuario.provisoria ? <TrocarSenha estado={estado} aoTrocar={carregar} aoSair={sair} />
             : !estado.usuario.termo ? <Termo estado={estado} aoAceitar={carregar} aoSair={sair} />
-              : <Painel estado={estado} recarregar={carregar} aoSair={sair} />
+              : <Painel estado={estado} recarregar={carregar} aoSair={sair} comIA={comIA} />
         )}
       </div>
     </div>
@@ -280,7 +280,7 @@ function Termo({ estado, aoAceitar, aoSair }: { estado: Estado; aoAceitar: () =>
 
 /* ------------------------------------------------------------------ painel */
 
-function Painel({ estado, recarregar, aoSair }: { estado: Estado; recarregar: () => void; aoSair: () => void }) {
+function Painel({ estado, recarregar, aoSair, comIA }: { estado: Estado; recarregar: () => void; aoSair: () => void; comIA: boolean }) {
   const [casos, setCasos] = useState<Resumo[]>([])
   const [aberto, setAberto] = useState<string | null>(null)      // id do caso aberto; null = tela de caso novo
   const [caso, setCaso] = useState<Caso | null>(null)
@@ -358,6 +358,10 @@ function Painel({ estado, recarregar, aoSair }: { estado: Estado; recarregar: ()
           <h1 className="pt-titulo">Olá, {estado.usuario.nome}</h1>
         </div>
         <div className="pt-saldo">
+          {comIA && acesso.ativo && <>
+            <a className="btn btn-ghost-light btn-sm" href="/conhecimento/cotacao">Cotar licenças</a>
+            <a className="btn btn-ghost-light btn-sm" href="/portal/contrato">Ler contrato</a>
+          </>}
           <span className="pt-saldo-item"><b>{acesso.creditos}</b> {acesso.creditos === 1 ? 'caso disponível' : 'casos disponíveis'}</span>
           <span className="pt-saldo-item">{acesso.validade ? <>Acesso até <b>{dataBr(acesso.validade)}</b></> : 'Acesso sem data de término'}</span>
           <button className="btn btn-ghost-light btn-sm" onClick={aoSair}>Sair</button>

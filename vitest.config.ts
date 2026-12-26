@@ -7,6 +7,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      'server-only': require.resolve('next/dist/compiled/server-only/empty'),
       '@': path.resolve(__dirname, '.'),
     },
   },
