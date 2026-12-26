@@ -8,7 +8,7 @@ export default function Footer() {
       </div>
       <div className="foot-inner">
         <div className="foot-brand">
-          <Link className="logo" href="/">
+          <a className="logo" href="/">
             <svg className="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
               <g fill="none" stroke="#8CE66B" strokeWidth="1.5">
                 <circle cx="20" cy="14.5" r="8.5" />
@@ -22,7 +22,7 @@ export default function Footer() {
                 Imbas <em>Tecnologia</em>
               </span>
             </span>
-          </Link>
+          </a>
           <p>
             Transformação digital com inteligência artificial para escritórios de contabilidade, advocacia, empresas de
             marketplace e de serviços.
@@ -35,9 +35,9 @@ export default function Footer() {
               <li><Link href="/solucoes/dossie-societario">Dossiê Societário</Link></li>
               <li><Link href="/solucoes/gestao-documental">Gestão Documental</Link></li>
               <li><Link href="/solucoes/reforma-tributaria">Reforma Tributária</Link></li>
-              <li><Link href="/#solucoes">Contabilidade com IA</Link></li>
-              <li><Link href="/#solucoes">Advocacia Aumentada</Link></li>
-              <li><Link href="/#solucoes">Marketplaces Autônomos</Link></li>
+              <li><a href="/solucoes#contabilidade">Contabilidade com IA</a></li>
+              <li><a href="/solucoes#advocacia">Advocacia Aumentada</a></li>
+              <li><a href="/solucoes#marketplaces">Marketplaces Autônomos</a></li>
             </ul>
           </div>
           <div className="foot-col">
@@ -47,8 +47,8 @@ export default function Footer() {
               <li><Link href="/calculos/reforma-tributaria">Simulador Reforma Tributária</Link></li>
               <li><Link href="/conhecimento/licenciamento">Licenças ANVISA/CETESB</Link></li>
               <li><Link href="/conhecimento/cotacao">Cotação com IA</Link></li>
-              <li><Link href="/#metodo">Método Imbas</Link></li>
-              <li><Link href="/#porque">Por que Imbas</Link></li>
+              <li><a href="/#metodo">Método Imbas</a></li>
+              <li><a href="/institucional#porque">Por que Imbas</a></li>
             </ul>
           </div>
           <div className="foot-col">

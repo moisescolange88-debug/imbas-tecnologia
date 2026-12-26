@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from 'react'
 
 /** Âncoras de seção da home — funcionam a partir de qualquer página. */
 const sectionLinks = [
-  { href: '/#automacao', label: 'Como funciona' },
+  { href: '/#plataforma', label: 'Como funciona' },
   { href: '/#metodo', label: 'Método' },
-  { href: '/#porque', label: 'Por que Imbas' },
+  { href: '/institucional#porque', label: 'Por que Imbas' },
 ]
 
 /** Soluções e serviços especializados */
@@ -29,9 +29,9 @@ const solutionLinks = [
     hint: 'Transição CBS, IBS, IS — LC 214/2025',
   },
   {
-    href: '/#solucoes',
+    href: '/solucoes',
     label: 'Ver todas as soluções',
-    hint: 'IA para contabilidade, advocacia e marketplaces',
+    hint: 'IA, automação e IoT por segmento',
   },
 ]
 
@@ -157,7 +157,7 @@ export default function Nav() {
     { href: '/solucoes/dossie-societario', label: 'Dossiê Societário' },
     { href: '/solucoes/gestao-documental', label: 'Gestão Documental' },
     { href: '/solucoes/reforma-tributaria', label: 'Reforma Tributária' },
-    { href: '/#solucoes', label: 'Todas as Soluções' },
+    { href: '/solucoes', label: 'Todas as Soluções' },
     ...sectionLinks,
     { href: '/calculos', label: 'Calculadora Trabalhista' },
     { href: '/conhecimento/licenciamento', label: 'Licenças ANVISA & CETESB' },
@@ -174,7 +174,7 @@ export default function Nav() {
         </a>
 
         <div className="nav-inner">
-          <Link className="logo" href="/" aria-label="Imbas Tecnologia — início">
+          <a className="logo" href="/" aria-label="Imbas Tecnologia — início">
             <svg className="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
               <g fill="none" stroke="#8CE66B" strokeWidth="1.5">
                 <circle cx="20" cy="14.5" r="8.5" />
@@ -189,7 +189,7 @@ export default function Nav() {
               </span>
               <span className="logo-sub">conhecimento que ilumina</span>
             </span>
-          </Link>
+          </a>
 
           <ul className="nav-links nav-links-desktop">
             {/* Soluções Dropdown */}
@@ -228,14 +228,14 @@ export default function Nav() {
                 <ul>
                   {solutionLinks.map(l => (
                     <li key={l.href}>
-                      <Link
+                      <a
                         className={`nav-tool-link ${pathname === l.href ? 'is-active' : ''}`}
                         href={l.href}
                         aria-current={pathname === l.href ? 'page' : undefined}
                       >
                         <span className="nav-tool-label">{l.label}</span>
                         <span className="nav-tool-hint">{l.hint}</span>
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -338,13 +338,13 @@ export default function Nav() {
           <ul className="nav-mobile-list">
             {mobileLinks.map(l => (
               <li key={l.href}>
-                <Link
+                <a
                   href={l.href}
                   className={`nav-mobile-link ${pathname === l.href ? 'is-active' : ''}`}
                   aria-current={pathname === l.href ? 'page' : undefined}
                 >
                   {l.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

@@ -15,6 +15,10 @@ const OPCOES_SERVICO = [
   { id: 'ia-contabil', nome: 'IA Contábil', rotuloCompleto: 'Automação e IA para Escritórios Contábeis' },
   { id: 'juridico', nome: 'Advocacia Aumentada', rotuloCompleto: 'Pesquisa e IA para Escritórios Jurídicos' },
   { id: 'reforma', nome: 'Reforma Tributária', rotuloCompleto: 'Planejamento — Reforma Tributária' },
+  { id: 'industria', nome: 'Indústria e IoT', rotuloCompleto: 'Rastreamento e monitoramento industrial com IoT' },
+  { id: 'logistica', nome: 'Logística', rotuloCompleto: 'Rastreamento de cargas e gestão de entregas' },
+  { id: 'servicos', nome: 'Serviços', rotuloCompleto: 'Automação de atendimento e serviços' },
+  { id: 'marketplaces', nome: 'Marketplaces', rotuloCompleto: 'Integração de pedidos, estoque e repasses' },
   { id: 'outro', nome: 'Outro', rotuloCompleto: 'Outra Demanda Especializada' },
 ]
 
@@ -344,7 +348,9 @@ export default function ContactForm({
               placeholder={
                 servicoAtivo.includes('Dossiê')
                   ? 'Ex.: Reconstituição de atos societários e alterações de sócios entre 2017 e 2023 para fins de instrução probatória em processo judicial...'
-                  : 'Ex.: Organização documental para homologação e cadastramento urgente no portal de compras da indústria X / renovação SICAF...'
+                  : servicoAtivo.includes('Gestão Documental')
+                    ? 'Quero organizar as certidões para a homologação de um fornecedor.'
+                    : 'Descreva a rotina que deseja melhorar, os sistemas usados e o resultado que espera.'
               }
             />
             {erros.objetivo && <span className="calc-error">{erros.objetivo}</span>}

@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import ContactForm from '@/components/contato/ContactForm'
 import { useOghamNumerals, useOghamStrips } from '@/lib/ogham'
 
@@ -122,8 +121,8 @@ export default function GestaoDocumentalPage() {
       <section className="serv-hero">
         <div className="wrap">
           <div style={{ marginBottom: 28 }}>
-            <Link
-              href="/#solucoes"
+            <a
+              href="/solucoes"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -138,7 +137,7 @@ export default function GestaoDocumentalPage() {
               }}
             >
               ← Voltar às Soluções
-            </Link>
+            </a>
           </div>
 
           <div className="serv-hero-grid">
