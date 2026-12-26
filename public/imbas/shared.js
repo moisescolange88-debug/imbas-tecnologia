@@ -1,5 +1,5 @@
 "use strict";
-const C=window.IMBAS, {brand,urls,ui,chapters,hero,story,catalog,segments,industry,platform,network,method,monitor:board,contact}=C;
+const C=window.IMBAS, {brand,urls,ui,chapters,hero,story,catalog,segments,industry,platform,archive,method,monitor:board,contact}=C;
 const $=(q,ref=document)=>ref.querySelector(q), $$=(q,ref=document)=>[...ref.querySelectorAll(q)];
 const num=x=>String(x).padStart(2,'0'), link=k=>urls.base+urls[k];
 const directory=document.body.dataset.page==='solutions';
@@ -10,9 +10,7 @@ const sectorURL=id=>directoryPath+'#'+id;
 const wapp=s=>`${urls.wa}?text=${encodeURIComponent(urls.intro+s+'.')}`;
 const pic=(name,alt='',priority=false)=>`<picture><source media="(max-width:760px)" srcset="${base}assets/${name}-sm.webp"><img ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'} src="${base}assets/${name}.webp" width="1672" height="941" alt="${alt}"></picture>`;
 const icon=(k,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${({
-  truck:'<path d="M2 17V5h12v12H8M14 9h4l4 5v3h-2M14 17h2M2 17h2"/><circle cx="6" cy="17" r="2.3"/><circle cx="18" cy="17" r="2.3"/>',
-  headset:'<path d="M3 14v-3a9 9 0 1 1 18 0v7c0 2-2 3-4 3h-4M3 11h4v7H5a2 2 0 0 1-2-2zM21 11h-4v7h4"/>',
-  cart:'<path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.45"/><circle cx="18" cy="20" r="1.45"/>',
+  factory:'<path d="M3 21V9l6 4V9l6 4 1-10h4l1 10v8H3ZM7 17h1m3 0h1m3 0h2"/>',
   menu:'<path d="M2 8h20M2 16h20"/>',
   close:'<path d="M5 5l14 14M5 19L19 5"/>',
   play:'<path d="M7.5 4.8v14.4L19 12z" stroke-width="1" fill="currentColor"/>',
@@ -37,7 +35,7 @@ const anchor=i=>{
   return `<a href="${href}" ${directory&&i===2?'aria-current="page"':''}>${name}</a>`;
 };
 const sectorLinks=segments.map(s=>`<a href="${sectorURL(s.id)}" data-sector="${s.id}">${s.label}</a>`).join('');
-const examples=segments.map(s=>[...platform.examples,platform].find(x=>x.id===s.demo));
+const examples=platform.examples;
 const pill=(url,label,style='')=>`<a class="pill ${style}" href="${url}">${label}</a>`;
 const tag=i=>`<div class="tag mono"><span>${num(i+1)}</span> ${chapters[i][1]}</div>`;
 const title=s=>`<h2>${s.replace(/([.?])$/,'<em>$1</em>')}</h2>`;
@@ -72,17 +70,17 @@ const studioMarkup=()=>`
   </div>`;
 const demonstration=()=>section(3,'page platform',`
   ${directory?'<div class="tag mono">Vídeo e simulação</div><h2 class="demo-title"></h2>':tag(3)+title(platform.title)}
-  ${directory?'':choose("example-switch",segments.map(s=>s.label),platform.selector)}
+  ${choose("example-switch",examples.map(s=>s.tab),platform.selector)}
   ${studioMarkup()}
   <div id="demo-steps" hidden><div class="platform-grid">
-    <div class="review"><p>${platform.intro}</p><div class="review-steps" role="group" aria-label="${platform.process}">
-      ${platform.steps.map(([step],i)=>`<button aria-pressed="${!i}"><span class="mono">${num(i+1)}</span>${step}</button>`).join('')}
-    </div><a class="textlink" href="${link('quote')}">${platform.estimate}</a></div>
+    <div class="review"><p>${examples[0].intro}</p><div class="review-steps" role="group" aria-label="${platform.process}">
+      ${examples[0].steps.map(([step],i)=>`<button aria-pressed="${!i}"><span class="mono">${num(i+1)}</span>${step}</button>`).join('')}
+    </div><a class="textlink" href="${link('quote')}">Ver solução</a></div>
     <div class="dashboard">
       <div class="dashboard-head">${logo()}<span class="mono led">${ui.sim}</span></div>
       <div class="dash-content">
-        <div class="dash-title">${platform.name}<span class="mono">${platform.example}</span></div>
-        <div id="documents">${platform.files.map(name=>`<div>${icon('file',18)}${name}<span></span></div>`).join('')}</div>
+        <div class="dash-title">${examples[0].name}<span class="mono">${examples[0].example}</span></div>
+        <div id="documents">${examples[0].files.map(name=>`<div>${icon('file',18)}${name}<span></span></div>`).join('')}</div>
         <div class="dash-result" aria-live="polite"><div><h3></h3><p></p></div><button class="pill outline" id="step-next"></button></div>
       </div>
     </div>
@@ -167,7 +165,7 @@ function setupDemo(){
   const setStep=group('.review-steps',i=>{
     stepNumber=i;
     const [,desc,info,result]=activeExample.steps[i];
-    $$('#documents span').forEach((el,j)=>{el.textContent=info[j];el.classList.toggle('flag',j===1&&i>1&&!['chamados','entrega'].includes(activeExample.id))});
+    $$('#documents span').forEach((el,j)=>{el.textContent=info[j];el.classList.toggle('flag',j===1&&i>1&&['industria','fornecedores','contabilidade','advocacia','repasses'].includes(activeExample.id))});
     $('.dash-result h3').textContent=result;$('.dash-result p').textContent=desc;
     $('#step-next').textContent=i===activeExample.steps.length-1?platform.reset:platform.next;
   });
@@ -242,13 +240,14 @@ function setupDemo(){
   }
   const changeExample=index=>{
     activeExample=examples[index];
-    showCover(segments[index]);
+    showCover(activeExample);
+    $$('#example-switch button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
     const {intro,files,steps,name,example,destination,estimate}=activeExample;
     $('.review>p').textContent=intro;
     const cta=$('.review .textlink');
-    const area=segments[index];
-    cta.textContent=directory?(estimate||'Falar pelo WhatsApp'):'Ver soluções do segmento';
-    cta.href=directory?(destination?link(destination):wapp(area.topic)):sectorURL(area.id);
+    const area=segments.find(s=>s.id===activeExample.area);
+    cta.textContent=directory?(estimate||'Solicitar diagnóstico'):'Ver soluções da área';
+    cta.href=directory?(destination?link(destination):link(area.contact)):sectorURL(area.id);
     if(directory)$('.demo-title').innerHTML=name+'<em>.</em>';
     $$('.review-steps button').forEach((b,i)=>b.lastChild.textContent=steps[i][0]);
     $('.dash-title').innerHTML=`${name}<span class="mono">${example}</span>`;
@@ -258,10 +257,28 @@ function setupDemo(){
   };
   $('#step-next').onclick=()=>setStep((stepNumber+1)%activeExample.steps.length);
 
-  if(directory)return changeExample;
-  const select=group('#example-switch',changeExample);
+
+  const buttons=$$('#example-switch button');
+  function select(index){
+    changeExample(index);
+    if(directory){
+      const relevant=examples.map(e=>e.area===activeExample.area);
+      buttons.forEach((b,i)=>b.hidden=!relevant[i]);
+      $('#example-switch').hidden=relevant.filter(Boolean).length<2;
+    }
+  }
+  buttons.forEach((b,i)=>{
+    b.onclick=()=>select(i);
+    b.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();
+      const visible=buttons.filter(el=>!el.hidden),n=visible.indexOf(b);
+      const next=visible[(n+(e.key==='ArrowLeft'?-1:1)+visible.length)%visible.length];
+      next.focus({preventScroll:true});next.click();
+    };
+  });
+  if(directory)return index=>select(examples.findIndex(e=>e.area===segments[index].id));
   const requested=new URLSearchParams(location.search).get('demo');
-  const index=segments.findIndex(area=>area.id===requested);
-  if(index>0)select(index);
+  select(Math.max(0,examples.findIndex(e=>e.id===requested)));
   return select;
 }

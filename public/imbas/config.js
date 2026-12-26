@@ -1,75 +1,166 @@
-/* Edite aqui os textos, links, cenas e exemplos da apresentação. */
+/* Textos, serviços e demonstrações da IMBAS Tecnologia. */
 window.IMBAS = {
-  brand: { name: "IMBAS", division: "Tecnologia", motto: "Conhecimento que ilumina", place: "São Paulo, BR", timezone: "America/Sao_Paulo", year: 2026 },
-  theme: { bg:"#030303", ink:"#f6f6f5", muted:"#b7b7ba", accent:"#d9fd78", line:"#ffffff28", panel:"#0e0f11" },
-  urls: {
-    base:"", portal:"/portal", contact:"/contato", quote:"/conhecimento/cotacao",
-    docs:"/solucoes/gestao-documental", dossier:"/solucoes/dossie-societario", licensing:"/conhecimento/licenciamento",
-    legalContact:"/contato?servico=juridico", accountingContact:"/contato?servico=ia-contabil",
-    industrialContact:"/contato?servico=industria", logisticsContact:"/contato?servico=logistica",
-    serviceContact:"/contato?servico=servicos", marketplaceContact:"/contato?servico=marketplaces",
-    supplierContact:"/contato?servico=gestao",
-    labor:"/calculos", tax:"/calculos/reforma-tributaria", transition:"/solucoes/reforma-tributaria",
-    wa:"https://wa.me/5519974128714", phone:"(19) 97412-8714",
-    intro:"Olá! Gostaria de conversar com a IMBAS Tecnologia sobre um projeto de "
+  brand: {
+    name: "IMBAS",
+    division: "Tecnologia",
+    motto: "Conhecimento que ilumina",
+    place: "São Paulo, BR",
+    timezone: "America/Sao_Paulo",
+    year: 2026
   },
-  ui:{
-    skip:"Ir para o conteúdo", menu:"Menu", close:"Fechar", client:"Área do cliente", contact:"Falar com a IMBAS",
-    explore:"Explorar soluções", demo:"Ver em ação", demoTitle:"Rastreamento de um lote", pause:"Pausar", resume:"Reproduzir", replay:"Rever",
-    down:"Role para explorar", reduced:"Ver etapas", motionOff:"Reduzir movimento", motionOn:"Ativar animações",
-    tools:"Ferramentas", nav:"Navegação principal", chapters:"Seções do site", start:"Voltar ao início", time:"Horário de São Paulo",
-    diagnosis:"Solicitar diagnóstico", whatsapp:"Conversar pelo WhatsApp", sim:"Simulação", view:"Ver detalhes", more:"Conheça a solução",
-    services:"Serviços", company:"IMBAS Tecnologia", rights:"Todos os direitos reservados.", about:"Sobre a demonstração",
-    aboutText:"Os contratos, extratos, documentos, lotes, rotas e leituras dos sensores são exemplos fictícios. As demonstrações não usam dados de clientes ou equipamentos reais. O diagnóstico, a área do cliente e as ferramentas abrem no site da IMBAS Tecnologia. Uma conversa pelo WhatsApp só começa quando você envia a mensagem.",
-    progress:"Progresso da leitura", toolsTitle:"Ferramentas da IMBAS", demoLabel:"Dados ilustrativos", origin:"Origem", destination:"Destino"
+  theme: {
+    bg: "#030303",
+    ink: "#f6f6f5",
+    muted: "#b7b7ba",
+    accent: "#d9fd78",
+    line: "#ffffff28",
+    panel: "#0e0f11"
+  },
+  urls: {
+    base: "",
+    portal: "/portal",
+    contact: "/contato",
+    quote: "/conhecimento/cotacao",
+    docs: "/solucoes/gestao-documental",
+    dossier: "/solucoes/dossie-societario",
+    licensing: "/conhecimento/licenciamento",
+    legalContact: "/contato?servico=juridico",
+    accountingContact: "/contato?servico=ia-contabil",
+    industrialContact: "/contato?servico=industria",
+    labor: "/calculos",
+    tax: "/calculos/reforma-tributaria",
+    transition: "/solucoes/reforma-tributaria",
+    wa: "https://wa.me/5519974128714",
+    phone: "(19) 97412-8714",
+    intro: "Olá! Gostaria de conversar com a IMBAS Tecnologia sobre um projeto de ",
+    docContact: "/contato?servico=documentos",
+    contract: "/portal/contrato",
+    rfid: "/?demo=documentos#plataforma",
+    licenseDemo: "/?demo=licencas#plataforma"
+  },
+  ui: {
+    skip: "Ir para o conteúdo",
+    menu: "Menu",
+    close: "Fechar",
+    client: "Área do cliente",
+    contact: "Falar com a IMBAS",
+    explore: "Explorar soluções",
+    demo: "Ver em ação",
+    demoTitle: "Do pedido à ordem de produção",
+    pause: "Pausar",
+    resume: "Reproduzir",
+    replay: "Rever",
+    down: "Role para explorar",
+    reduced: "Ver etapas",
+    motionOff: "Reduzir movimento",
+    motionOn: "Ativar animações",
+    tools: "Ferramentas",
+    nav: "Navegação principal",
+    chapters: "Seções do site",
+    start: "Voltar ao início",
+    time: "Horário de São Paulo",
+    diagnosis: "Solicitar diagnóstico",
+    whatsapp: "Conversar pelo WhatsApp",
+    sim: "Simulação",
+    view: "Ver detalhes",
+    more: "Conheça a solução",
+    services: "Serviços",
+    company: "IMBAS Tecnologia",
+    rights: "Todos os direitos reservados.",
+    about: "Sobre a demonstração",
+    aboutText: "Os pedidos, arquivos, etiquetas RFID, licenças, contratos e extratos são fictícios. Os simuladores funcionam no navegador. O exemplo de arquivo físico não consulta o acervo de clientes. Para contratar uma integração com leitores, fale com a IMBAS.",
+    progress: "Progresso da leitura",
+    toolsTitle: "Ferramentas da IMBAS",
+    demoLabel: "Dados ilustrativos"
   },
   chapters: [
-    ["inicio","Início"],["jornada","Rastreamento IoT"],["solucoes","Soluções"],["plataforma","Vídeos e simulações"],
-    ["industria","Indústria 4.0"],["rede","Logística"],["metodo","Método"],["monitor","Monitoramento"],["contato","Contato"]
+    ["inicio","Início"],
+    ["jornada","Automação com IA"],
+    ["solucoes","Soluções"],
+    ["plataforma","Vídeos e simulações"],
+    ["industria","Indústria"],
+    ["documentos","Documentos e licenças"],
+    ["metodo","Método"],
+    ["monitor","Painel documental"],
+    ["contato","Contato"]
   ],
-  navigation:[0,2,3,6],
-  tools:[["Calculadora trabalhista","labor"],["Simulador da reforma tributária","tax"],["Dossiê societário","dossier"],["Gestão documental","docs"],["Licenças ANVISA e CETESB","licensing"],["Cotação com IA","quote"]],
+  navigation: [0,2,3,6],
+  tools: [
+    ["Calculadora trabalhista","labor"],
+    ["Simulador da reforma tributária","tax"],
+    ["Dossiê societário","dossier"],
+    ["Gestão documental","docs"],
+    ["Licenças ANVISA e CETESB","licensing"],
+    ["Cotação com IA","quote"],
+    ["Leitura de contratos","contract"]
+  ],
   hero: {
-    subject:"Inteligência artificial  /  Automação  /  IoT",
-    heading:["Tecnologia","que move","negócios"],
-    intro:"A IMBAS leva IA e automação a escritórios de advocacia e contabilidade e conecta a indústria com rastreamento IoT.",
-    art:"trace-hero-ring", alt:"Fluxos de microchips cruzam um anel de metal iluminado por feixes verdes."
+    subject: "Inteligência artificial  /  Gestão documental",
+    heading: ["Tecnologia","que move","negócios"],
+    intro: "Automatize a leitura e a conferência de documentos na indústria, na contabilidade e na advocacia. Organize licenças e prazos em um só lugar.",
+    art: "trace-hero-ring",
+    alt: "Fluxos de microchips cruzam um anel de metal iluminado por feixes verdes."
   },
-  story:{
-    batch:"Lote IMB-028", route:"Campinas · Santos", duration:4.5, delivered:"Entrega confirmada", status:"Histórico do lote",
-    steps:[
-      ["Sensor","08:12","Cada lote ganha uma identidade.","Um sensor IoT associa o lote à ordem de produção e registra a primeira leitura de temperatura.","trace-device-cloud","Microchip em uma placa de circuito."],
-      ["Estoque","09:24","O estoque acompanha a produção.","Na separação, a leitura da etiqueta identifica o lote e atualiza a quantidade disponível no sistema de gestão.","trace-warehouse","Estantes e esteiras de um armazém automatizado."],
-      ["Transporte","11:36","A carga saiu da fábrica.","O rastreador envia a posição do veículo. Se a rota mudar ou a temperatura sair da faixa definida, a equipe recebe um alerta.","trace-dispatch","Caminhão saindo da doca de expedição."],
-      ["Entrega","15:48","O recebimento fecha o ciclo.","A confirmação da entrega reúne os horários, as leituras e o comprovante em um só histórico.","trace-laptop-delivery","Notebook e celular com o histórico de entrega."]
+  story: {
+    batch: "Pedido 284",
+    route: "Pedido 284 · Peça A4",
+    duration: 5,
+    delivered: "Ordem aprovada",
+    status: "Produção",
+    steps: [
+      ["Pedido","08:12","O pedido chega em PDF.","O cliente pede 120 peças do modelo A4. A equipe reúne o pedido e a proposta aprovada.","imbas-fornecedores","Pasta metálica com os documentos do pedido."],
+      ["Leitura","08:13","A IA lê os dois arquivos.","Código, quantidade e prazo passam para a ordem de produção. A equipe pode conferir cada campo no documento original.","trace-device-cloud","Processador sobre uma placa de circuito."],
+      ["Revisão","08:15","Cem ou cento e vinte?","A ordem indica 100 peças. A IA aponta a diferença de 20 e mostra ao planejador o trecho do pedido que precisa de revisão.","imbas-industria","Braço industrial sobre uma peça metálica."],
+      ["Aprovação","08:21","A equipe confirma 120 peças.","O planejador corrige a quantidade. Depois da aprovação, a fábrica recebe a ordem com a proposta e o pedido anexados.","trace-laptop-delivery","Notebook e celular com a ordem de produção aprovada."]
     ]
   },
-  catalog:{title:"Soluções por segmento."},
-  segments:[
+  catalog: {
+    title: "Soluções por área."
+  },
+  segments: [
     {
-      id: "advocacia",
-      label: "Advocacia",
-      eyebrow: "Escritórios de advocacia",
-      title: "Da intimação à minuta.",
-      intro: "A IMBAS usa IA para organizar intimações, comparar contratos e preparar minutas. O advogado confere cada sugestão no documento de origem antes de aprová-la.",
-      image: "imbas-advocacia",
-      alt: "Balança de metal com detalhes em luz verde sobre pastas de documentos.",
-      contact: "legalContact",
-      example: "Ver análise de contrato",
-      demo: "contratos",
+      id: "industria",
+      label: "Indústria",
+      eyebrow: "Automação de processos industriais com IA",
+      title: "Do pedido à produção.",
+      intro: "A IA compara o pedido do cliente com a proposta e a ficha técnica. Se houver diferenças de código, quantidade ou prazo, o planejador revisa os campos antes de liberar a ordem de produção.",
+      image: "imbas-industria",
+      alt: "Braço robótico sobre uma peça na linha de produção.",
+      symbol: "factory",
+      contact: "industrialContact",
+      headline: "IA para a indústria",
+      summary: "Transforme pedidos em ordens de produção. A IA confere os dados com as fichas técnicas e destaca o que a equipe precisa corrigir.",
+      topics: ["Pedidos de compra","Ordens de produção","Laudos de qualidade"],
       services: [
-        ["Intimações e prazos","A IA identifica o processo, as partes e o teor da publicação. O advogado confere o ato e confirma o prazo antes de incluir a tarefa na agenda."],
-        ["Análise de contratos","Compare versões lado a lado. O sistema destaca mudanças em valores, obrigações, multas e condições de renovação e aponta os trechos para revisão."],
-        ["Pesquisa de jurisprudência","Organize decisões por tribunal, assunto e data. Consulte os trechos e as fontes de cada resultado para avaliar se o precedente se aplica ao caso."],
-        ["Peças e minutas","A partir dos documentos do processo e dos modelos do escritório, a IA organiza os fatos e prepara uma primeira versão para o advogado revisar."],
-        ["Dossiê societário","Reúna contratos sociais, atas e alterações em uma linha do tempo. Consulte mudanças de sócios, administração e capital com o respectivo documento de origem.","Conhecer o dossiê societário","dossier"],
-        ["Apoio a cálculos trabalhistas","Organize os dados do vínculo e compare cenários de rescisão, férias, horas extras e FGTS. O profissional confere os parâmetros e os resultados.","Abrir calculadora trabalhista","labor"]
-      ],
-      symbol: "scales",
-      headline: "Inteligência jurídica",
-      summary: "Organize publicações, compare contratos e prepare minutas com acesso aos documentos de origem. O advogado define a estratégia e revisa o resultado.",
-      topics: ["Análise de contratos","Pesquisa assistida","Controle de prazos"],
-      topic: "IA para advocacia"
+        ["Pedidos de compra","Extraia os itens, códigos, quantidades e datas de pedidos recebidos por e-mail, em PDF ou em planilhas. Compare os campos com a proposta comercial."],
+        ["Ordens de produção","Preencha a ordem com os dados já conferidos. Diferenças entre o pedido e a ordem ficam pendentes até a aprovação do planejador."],
+        ["Fichas técnicas e desenhos","Associe a revisão aprovada ao código de cada peça. A equipe identifica documentos desatualizados antes de iniciar o trabalho."],
+        ["Laudos e certificados de qualidade","Compare os requisitos da ficha técnica com os resultados informados no laudo. O responsável pela qualidade confere os desvios e registra a decisão."],
+        ["Notas fiscais e compras","Cruze a nota fiscal com o pedido e o comprovante de recebimento. Separe as diferenças de preço ou quantidade para a equipe de compras."],
+        ["Integração com o ERP","Envie os dados aprovados ao sistema de gestão da fábrica e mantenha os documentos de origem associados à ordem. A integração depende dos recursos disponíveis no ERP."]
+      ]
+    },
+    {
+      id: "documentos",
+      label: "Documentos e licenças",
+      eyebrow: "Gestão de documentos e licenciamento",
+      title: "Do arquivo à renovação.",
+      intro: "Reúna contratos, certidões e licenças por empresa e unidade. A IA lê as datas, a equipe confirma os prazos e um leitor RFID pode registrar a retirada e a devolução de pastas físicas.",
+      image: "imbas-fornecedores",
+      alt: "Pasta de documentos com selo de conferência verde.",
+      symbol: "folder",
+      contact: "docContact",
+      headline: "Documentos e licenças",
+      summary: "Organize vencimentos e anexos. Vincule cada pasta física ao cadastro digital com uma etiqueta RFID e registre quem retirou ou devolveu o arquivo.",
+      topics: ["Arquivo físico com IoT","Licenças e renovações","Certidões e cadastros"],
+      services: [
+        ["Arquivo físico com IoT e RFID","A etiqueta identifica a pasta por radiofrequência. No balcão, o leitor registra a retirada ou a devolução. O cadastro reúne a última leitura, o setor responsável e os documentos vinculados.","Simular leitura de etiqueta","rfid"],
+        ["Leitura e classificação com IA","Separe certidões, contratos e licenças por empresa, tipo e unidade. Confira os dados extraídos no arquivo original antes de salvar o cadastro."],
+        ["Licenças e alvarás","Monte uma lista de documentos de acordo com a atividade e o município. Organize os pedidos de licença sanitária, ambiental e de funcionamento.","Consultar a base de licenças","licensing"],
+        ["Prazos e renovações","Escolha quando avisar a equipe, identifique os anexos pendentes e registre o protocolo de renovação. Os prazos são definidos pela empresa conforme cada documento.","Simular uma renovação","licenseDemo"],
+        ["Documentos de fornecedores","Confira contratos sociais, licenças e certidões antes de liberar um cadastro. Solicite ao fornecedor apenas os documentos pendentes.","Conhecer a gestão documental","docs"],
+        ["Estimativa de licenciamento","Informe a atividade, o porte e o município. Consulte uma estimativa de custos e prazos para planejar a regularização da empresa.","Cotar licenças","quote"]
+      ]
     },
     {
       id: "contabilidade",
@@ -80,198 +171,125 @@ window.IMBAS = {
       image: "imbas-contabilidade",
       alt: "Gráfico de barras de vidro iluminadas sobre livros contábeis.",
       contact: "accountingContact",
-      example: "Ver conciliação bancária",
-      demo: "conciliacao",
       services: [
         ["Conciliação bancária","Compare os lançamentos com o extrato por data, valor e referência. Veja quais pagamentos estão duplicados, sem identificação ou com valores diferentes."],
         ["Leitura de notas fiscais","A IA extrai CNPJ, data, valores e itens de NF-e e NFS-e. O sistema agrupa as notas por cliente e competência e sinaliza possíveis duplicidades."],
         ["Classificação de lançamentos","Com base no plano de contas e no histórico de cada cliente, a IA sugere a conta e o centro de custo. O contador valida as exceções antes da importação."],
         ["Fechamento mensal","Acompanhe documentos recebidos, pendências e responsáveis por empresa. A equipe pode preparar uma solicitação ao cliente com os comprovantes que faltam."],
-        ["Fluxo de caixa e relatórios","Combine contas a pagar e a receber com o saldo disponível. O contador pode revisar as projeções e explicar ao cliente quais movimentações afetaram o caixa."],
-        ["Planejamento tributário","Compare cenários da reforma tributária com os dados de cada cliente. Revise as premissas e organize os pontos que merecem discussão antes de apresentar a simulação.","Abrir simulador tributário","tax"]
+        ["Folha e documentos trabalhistas","Reúna recibos, folhas de ponto e comprovantes. Confira os dados usados nos cálculos de férias, horas extras e rescisões.","Abrir a calculadora trabalhista","labor"],
+        ["Planejamento tributário","Reúna os documentos fiscais de cada cliente e compare cenários da reforma tributária. O contador revisa as premissas antes de apresentar o resultado.","Abrir simulador tributário","tax"]
       ],
       symbol: "chart",
       headline: "Automação contábil",
       summary: "Reúna as notas de cada cliente, confira os lançamentos com o extrato e separe as divergências que exigem a análise do contador.",
-      topics: ["Leitura de notas fiscais","Conciliação bancária","Fechamento mensal"],
-      topic: "IA para contabilidade"
+      topics: ["Leitura de notas fiscais","Conciliação bancária","Fechamento mensal"]
     },
     {
-      id: "industria",
-      label: "Indústria e IoT",
-      eyebrow: "Indústria e produção",
-      title: "Onde está cada lote?",
-      intro: "A IMBAS integra sensores e etiquetas RFID ao sistema de gestão da fábrica. Sua equipe acompanha a passagem de cada lote pela linha e recebe alertas quando uma leitura sai do padrão.",
-      image: "imbas-industria",
-      alt: "Braço robótico sobre uma peça na linha de produção.",
-      demo: "maquinas",
-      example: "Ver alerta de máquina",
+      id: "advocacia",
+      label: "Advocacia",
+      eyebrow: "Escritórios de advocacia",
+      title: "Da intimação à minuta.",
+      intro: "A IMBAS usa IA para organizar intimações, comparar contratos e preparar minutas. O advogado confere cada sugestão no documento de origem antes de aprová-la.",
+      image: "imbas-advocacia",
+      alt: "Balança de metal com detalhes em luz verde sobre pastas de documentos.",
+      contact: "legalContact",
       services: [
-        ["Rastreamento de ativos e lotes","Identifique peças, ferramentas e lotes por etiqueta. Cada leitura registra o ponto de passagem, o horário e a ordem de produção correspondente."],
-        ["Telemetria de máquinas","Reúna leituras de temperatura, vibração e tempo de operação em um painel. Compare o comportamento de uma máquina entre turnos."],
-        ["Alertas de desvios","Defina os limites por equipamento. Quando uma leitura ultrapassa a faixa configurada, o responsável recebe o valor, o horário e a identificação da máquina."],
-        ["Manutenção por condição","Use o histórico dos sensores para priorizar inspeções. A equipe registra a causa da ocorrência, o reparo e a leitura após o atendimento."],
-        ["Integração com o ERP","Conecte a leitura de um item à ordem de produção e ao estoque. A equipe pode conferir diferenças entre a quantidade produzida e a registrada no sistema de gestão."],
-        ["Rastreabilidade da qualidade","Consulte os lotes de origem, os equipamentos usados e os resultados das inspeções. Em caso de falha, localize as unidades que precisam de revisão."]
+        ["Intimações e prazos","A IA identifica o processo, as partes e o teor da publicação. O advogado confere o ato e confirma o prazo antes de incluir a tarefa na agenda."],
+        ["Análise de contratos","Compare versões lado a lado. O sistema destaca mudanças em valores, obrigações, multas e condições de renovação e aponta os trechos para revisão.","Ler contrato bancário na Área do Cliente","contract"],
+        ["Documentos e provas","Organize contratos, comprovantes e decisões por processo e data. A equipe pode conferir as referências e localizar o documento que sustenta cada fato."],
+        ["Peças e minutas","A partir dos documentos do processo e dos modelos do escritório, a IA organiza os fatos e prepara uma primeira versão para o advogado revisar."],
+        ["Dossiê societário","Reúna contratos sociais, atas e alterações em uma linha do tempo. Consulte mudanças de sócios, administração e capital com o respectivo documento de origem.","Conhecer o dossiê societário","dossier"],
+        ["Apoio a cálculos trabalhistas","Organize os dados do vínculo e compare cenários de rescisão, férias, horas extras e FGTS. O profissional confere os parâmetros e os resultados.","Abrir calculadora trabalhista","labor"]
       ],
-      contact: "industrialContact",
-      symbol: "radio",
-      headline: "Rastreamento de ativos",
-      summary: "Localize ferramentas e lotes entre setores. Cruze as leituras dos sensores com as ordens de produção para investigar atrasos e paradas.",
-      topics: ["Identificação por RFID","Telemetria de máquinas","Integração com o ERP"],
-      topic: "IoT industrial"
-    },
-    {
-      id: "logistica",
-      label: "Logística",
-      eyebrow: "Transporte e distribuição",
-      title: "Da doca até a entrega.",
-      intro: "A IMBAS conecta os dados do armazém aos rastreadores da frota. A expedição sabe o que saiu, onde está a carga e quais entregas exigem atenção.",
-      image: "trace-dispatch",
-      alt: "Caminhão deixa uma doca de expedição.",
-      demo: "entrega",
-      example: "Ver rastreamento de carga",
-      services: [
-        ["Posição da carga","Vincule a remessa ao veículo. O painel mostra a última localização recebida, o horário da leitura e o destino da carga."],
-        ["Conferência na expedição","Compare as etiquetas dos volumes com a lista do pedido. A equipe vê o que falta e o que foi separado em duplicidade antes do embarque."],
-        ["Desvios e atrasos na rota","Defina pontos de passagem e janelas de entrega. O sistema avisa a central quando o veículo sai da área prevista ou ultrapassa o horário combinado."],
-        ["Temperatura em trânsito","Acompanhe os registros dos sensores durante a viagem. Se a temperatura sair da faixa definida para a carga, a central pode consultar quando e onde ocorreu o desvio."],
-        ["Comprovante de entrega","Associe o comprovante digital ao pedido e registre data, horário e eventuais ressalvas do recebimento para consulta pelo atendimento."],
-        ["Histórico de ocorrências","Reúna paradas, avarias e tentativas de entrega por remessa. Compare trajetos e identifique os pontos em que os atrasos se repetem."]
-      ],
-      contact: "logisticsContact",
-      symbol: "truck",
-      headline: "Rastreamento de cargas",
-      summary: "Acompanhe cada remessa desde a separação até o comprovante de entrega. Consulte a última posição da carga e os desvios registrados no trajeto.",
-      topics: ["Conferência de volumes","Alertas de rota","Comprovante de entrega"],
-      topic: "rastreamento de cargas"
-    },
-    {
-      id: "servicos",
-      label: "Serviços",
-      eyebrow: "Empresas de serviços",
-      title: "Cada pedido com um responsável.",
-      intro: "A IMBAS conecta os canais de atendimento aos sistemas da empresa. A IA identifica o pedido, reúne o histórico do cliente e prepara uma resposta para a equipe revisar.",
-      image: "imbas-servicos",
-      alt: "Fone de atendimento com microfone e detalhes em verde.",
-      demo: "chamados",
-      example: "Ver triagem de chamado",
-      services: [
-        ["Triagem de chamados","Classifique solicitações por assunto e urgência. Encaminhe cada uma à equipe adequada com o pedido original e os dados do cliente."],
-        ["Assistente de atendimento","Consulte a base de conhecimento da empresa para preparar respostas. O atendente pode conferir a fonte, ajustar o texto e decidir o que enviar."],
-        ["Cadastro de novos clientes","Transforme os dados do formulário de entrada em uma ficha no sistema de relacionamento com clientes (CRM). Identifique documentos ausentes antes de iniciar o serviço."],
-        ["Propostas e aprovações","Preencha o modelo comercial com os itens solicitados e as condições cadastradas. Direcione descontos e exceções para aprovação do gestor."],
-        ["Integração entre sistemas","Conecte o CRM, o sistema de gestão e os canais de atendimento. Quando uma proposta é aprovada, a equipe de execução recebe a ordem de serviço com o escopo combinado."],
-        ["Prazos de atendimento","Acompanhe a fila por prioridade e tempo de espera. O painel destaca solicitações sem responsável e retornos que se aproximam do prazo."]
-      ],
-      contact: "serviceContact",
-      symbol: "headset",
-      headline: "Automação de processos",
-      summary: "Conecte os sistemas que sua equipe já usa. Um assistente de IA pode ler uma solicitação, consultar dados e preparar uma resposta para revisão.",
-      topics: ["Triagem de chamados","Copilotos de IA","Integração entre sistemas"],
-      topic: "automação de serviços"
-    },
-    {
-      id: "marketplaces",
-      label: "Marketplaces",
-      eyebrow: "Comércio eletrônico",
-      title: "Vendas e repasses lado a lado.",
-      intro: "A IMBAS integra os canais de venda ao estoque e ao financeiro. Sua equipe acompanha os pedidos e confere se o valor recebido corresponde ao que foi vendido.",
-      image: "imbas-marketplaces",
-      alt: "Carrinho de compras em metal com três volumes.",
-      demo: "repasses",
-      example: "Ver conferência de repasse",
-      services: [
-        ["Pedidos de vários canais","Reúna os pedidos das lojas em uma fila de separação. Cada venda mantém o código do canal de origem para consulta e atendimento."],
-        ["Sincronização de estoque","Vincule os códigos de produto dos anúncios ao cadastro interno. Uma venda reserva as unidades correspondentes e atualiza o saldo nos canais integrados."],
-        ["Comissões e tarifas","Compare o desconto de cada venda com as taxas cadastradas por categoria e canal. A equipe recebe os pedidos em que a cobrança ficou acima do previsto."],
-        ["Conciliação de repasses","Associe os depósitos do marketplace às vendas, tarifas, estornos e fretes que formam cada repasse. Separe as diferenças para análise do financeiro."],
-        ["Envios e devoluções","Acompanhe a expedição e os pedidos de devolução. Registre o retorno ao estoque depois que a equipe confirmar o recebimento e o estado do produto."],
-        ["Atendimento pós-venda","Mostre ao atendente o histórico do pedido, a última atualização do transporte e as solicitações anteriores para que ele responda ao comprador."]
-      ],
-      contact: "marketplaceContact",
-      symbol: "cart",
-      headline: "Pedidos e estoque",
-      summary: "Reúna pedidos de diferentes canais e sincronize o estoque. Identifique divergências entre vendas, comissões e repasses.",
-      topics: ["Integração de canais","Conciliação de repasses","Atendimento automatizado"],
-      topic: "integração de marketplaces"
-    },
-    {
-      id: "fornecedores",
-      label: "Fornecedores",
-      eyebrow: "Compras e suprimentos",
-      title: "O que falta para aprovar o cadastro?",
-      intro: "A IMBAS reúne documentos, certidões e contratos por fornecedor. A IA destaca pendências para que o setor de compras avalie cada cadastro antes da aprovação.",
-      image: "imbas-fornecedores",
-      alt: "Pasta metálica de documentos com símbolo de conferência.",
-      demo: "fornecedores",
-      example: "Ver análise de cadastro",
-      services: [
-        ["Cadastro de fornecedores","Reúna os dados da empresa, os contatos responsáveis e os arquivos enviados em uma ficha vinculada ao CNPJ."],
-        ["Leitura de documentos","Extraia nomes, registros e datas de certidões, contratos e licenças. Veja o arquivo de origem ao conferir cada informação.","Conhecer a gestão documental","docs"],
-        ["Requisitos por categoria","Defina a lista de documentos de cada tipo de fornecimento. Compras acompanha o que chegou e o que ainda precisa solicitar."],
-        ["Controle de vencimentos","Configure avisos de validade por documento. Direcione o pedido de renovação ao responsável e acompanhe o envio da nova versão."],
-        ["Homologação e aprovações","Encaminhe o cadastro às áreas responsáveis pela conferência. Cada revisor pode registrar uma pendência ou aprovar a etapa antes da decisão final."],
-        ["Histórico do fornecedor","Consulte versões anteriores dos documentos e identifique quem revisou cada item, em que data e quais pendências foram resolvidas."]
-      ],
-      contact: "supplierContact",
-      symbol: "folder",
-      headline: "Gestão documental",
-      summary: "Organize certidões, cadastros e contratos por fornecedor. Acompanhe vencimentos e identifique o que ainda falta para a homologação.",
-      topics: ["Cadastro de fornecedores","Controle de validade","Listas de verificação"],
-      topic: "gestão documental"
+      symbol: "scales",
+      headline: "Inteligência jurídica",
+      summary: "Organize publicações, compare contratos e prepare minutas com acesso aos documentos de origem. O advogado define a estratégia e revisa o resultado.",
+      topics: ["Análise de contratos","Organização de provas","Intimações e prazos"]
     }
   ],
-  platform:{
-    title:"Automações na prática.",
-    intro:"Veja como a IA pode conferir os documentos de um fornecedor. Selecione uma etapa para acompanhar a análise.",
-    name:"Análise documental", example:"Cadastro 046", process:"Etapas da análise", step:"Etapa", next:"Próxima etapa", reset:"Reiniciar exemplo",
-    files:["Contrato social","Certidão de regularidade","Licença ambiental","Ficha de cadastro"],
-    steps:[
-      ["Receber","O sistema reúne os arquivos do cadastro em um único processo.",["Recebido","Recebido","Recebido","Recebido"],"4 arquivos"],
-      ["Extrair","A IA identifica a empresa, as datas e os números de registro nos arquivos recebidos.",["Razão social","Validade","Nº da licença","Cadastro"],"4 campos"],
-      ["Conferir","A validade da certidão exige atenção. O sistema separa a pendência para a equipe.",["Conferido","Vencida","Conferida","Conferida"],"1 pendência"],
-      ["Revisar","A equipe recebe o resumo e decide se deve solicitar uma nova certidão antes de liberar o cadastro.",["Conferido","Pedir renovação","Conferida","Conferida"],"Aguardando revisão"]
-    ],
-    estimate:"Cotação de licenças com IA",
-    selector:"Escolha uma demonstração", id:"fornecedores", label:"Fornecedores", destination:"quote",
-    examples:[
+  platform: {
+    title: "Automações na prática.",
+    process: "Etapas da análise",
+    next: "Próxima etapa",
+    reset: "Reiniciar exemplo",
+    selector: "Escolha uma demonstração",
+    step: "Etapa",
+    examples: [
       {
-        id: "maquinas",
-        label: "Indústria e IoT",
-        name: "Alerta de temperatura",
-        example: "Motor 03 · Linha A",
-        symbol: "radio",
-        intro: "Acompanhe o que acontece quando o sensor de um motor registra uma temperatura acima do limite configurado pela equipe.",
-        files: ["Limite configurado","Leitura do sensor","Estado do motor","Manutenção"],
+        id: "industria",
+        area: "industria",
+        tab: "Produção",
+        label: "Indústria",
+        name: "Ordem de produção",
+        example: "Pedido 284 · Peça A4",
+        intro: "Compare o pedido em PDF com a ordem de produção e veja como corrigir uma diferença antes da aprovação.",
+        files: ["Pedido do cliente","Ordem de produção","Peça","Diferença"],
+        symbol: "file",
         steps: [
-          ["Configurar","A equipe define um limite de temperatura para o motor e indica quem deve receber os avisos.",["80 °C","Aguardando","Ligado","De plantão"],"Motor conectado"],
-          ["Monitorar","O sensor envia a temperatura com a identificação da máquina. A primeira leitura está dentro da faixa configurada.",["80 °C","74 °C","Ligado","De plantão"],"Leitura às 10h15"],
-          ["Alertar","A nova leitura ultrapassa o limite em 6 °C. O painel destaca o motor e envia o alerta ao responsável.",["80 °C","86 °C","Em alerta","Avisada"],"Temperatura acima do limite"],
-          ["Inspecionar","A equipe registra a ocorrência, consulta a evolução da temperatura e programa a inspeção do equipamento.",["80 °C","86 °C","Em avaliação","Ordem nº 42"],"Inspeção solicitada"]
+          ["Receber","A fábrica recebe o pedido 284. O cliente solicita 120 peças do modelo A4.",["PDF recebido","Rascunho","A identificar","A conferir"],"Pedido recebido"],
+          ["Extrair","O sistema identifica o código da peça e a quantidade. A equipe confere os dados.",["120 peças","100 peças","A4","A conferir"],"Dados extraídos"],
+          ["Conferir","A proposta aprovada prevê 120 peças. Na ordem em preparação constam apenas 100.",["120 peças","100 peças","A4","20 peças"],"Revisar quantidade"],
+          ["Corrigir","O planejador corrige o registro para 120 peças e envia a ordem para aprovação.",["120 peças","120 peças","A4","Nenhuma"],"Aguardando aprovação"]
         ]
       },
       {
-        id: "entrega",
-        label: "Logística",
-        name: "Viagem da carga",
-        example: "Remessa 028",
-        symbol: "truck",
-        intro: "Confira como a central de transporte identifica um atraso e acompanha a entrega até receber o comprovante.",
-        files: ["Volumes","Previsão de chegada","Última posição","Entrega"],
+        id: "documentos",
+        area: "documentos",
+        tab: "Arquivo RFID",
+        label: "Documentos e licenças",
+        name: "Arquivo físico com RFID",
+        example: "Pasta 046 · Unidade 02",
+        intro: "Veja como um leitor RFID vincula as movimentações de uma pasta ao cadastro de licenças. Simule a retirada e a devolução no balcão.",
+        files: ["Pasta física","Etiqueta RFID","Setor","Situação"],
+        symbol: "folder",
         steps: [
-          ["Conferir","A expedição lê as etiquetas dos doze volumes e vincula a carga ao veículo que seguirá para Santos.",["12 de 12","14h30","Campinas","Pendente"],"Carga conferida"],
-          ["Rastrear","O rastreador envia a localização do veículo. A central consulta a posição mais recente e a previsão original.",["12 de 12","14h30","Jundiaí","Em trânsito"],"Veículo em rota"],
-          ["Avisar","Uma parada prolongada muda a previsão de chegada. A central recebe um alerta e pode informar o destinatário.",["12 de 12","15h50","Cubatão","Reagendada"],"Nova previsão de entrega"],
-          ["Confirmar","O destinatário recebe todos os volumes às 15h48. A equipe encontra o comprovante e o histórico da viagem na mesma remessa.",["12 de 12","15h50","Santos","15h48"],"Entrega registrada"]
+          ["Vincular","O arquivo associa a etiqueta RFID da pasta 046 ao cadastro digital das licenças.",["Licenças","RF-046","Arquivo","Disponível"],"Pasta vinculada"],
+          ["Ler","A pessoa responsável se identifica. O leitor reconhece a pasta no balcão.",["Licenças","Reconhecida","Jurídico","No balcão"],"Leitura confirmada"],
+          ["Registrar","O sistema registra a retirada pelo setor jurídico e a data combinada para devolução.",["Licenças","RF-046","Jurídico","Retirada"],"Retirada às 09h20"],
+          ["Devolver","A equipe lê a etiqueta na devolução e confere se todos os documentos estão na pasta.",["Licenças","RF-046","Arquivo","Devolvida"],"Devolução às 16h10"]
         ]
       },
       {
-        id: "chamados",
-        label: "Serviços",
-        name: "Triagem de chamado",
+        id: "licencas",
+        area: "documentos",
+        tab: "Licenças",
+        label: "Documentos e licenças",
+        name: "Renovação de licença",
+        example: "Unidade 02",
+        intro: "Escolha a antecedência do aviso e confira como organizar os anexos para a renovação da licença.",
+        files: ["Licença","Vencimento","Aviso","Anexos"],
+        symbol: "file",
+        steps: [
+          ["Receber","O arquivo da unidade 02 contém uma licença com data de vencimento.",["Recebida","A conferir","30 dias","A reunir"],"Arquivo recebido"],
+          ["Extrair","A equipe confere a data no PDF. Neste exemplo, a licença vence em 15 dias.",["Conferida","Em 15 dias","30 dias","A reunir"],"Validade conferida"],
+          ["Avisar","A empresa pediu um aviso com 30 dias de antecedência. A licença já entrou nessa janela.",["Conferida","Em 15 dias","Enviado","A reunir"],"Responsável avisado"],
+          ["Preparar","A equipe reúne os anexos e confere as exigências do órgão antes de protocolar o pedido.",["Conferida","Em 15 dias","Enviado","Revisar"],"Conferir anexos"]
+        ]
+      },
+      {
+        intro: "Veja como a IA pode conferir os documentos de um fornecedor. Selecione uma etapa para acompanhar a análise.",
+        name: "Análise documental",
+        example: "Cadastro 046",
+        files: ["Contrato social","Certidão de regularidade","Licença ambiental","Ficha de cadastro"],
+        steps: [
+          ["Receber","O sistema reúne os arquivos do cadastro em um único processo.",["Recebido","Recebido","Recebido","Recebido"],"4 arquivos"],
+          ["Extrair","A IA identifica a empresa, as datas e os números de registro nos arquivos recebidos.",["Razão social","Validade","Nº da licença","Cadastro"],"4 campos"],
+          ["Conferir","A validade da certidão exige atenção. O sistema separa a pendência para a equipe.",["Conferido","Vencida","Conferida","Conferida"],"1 pendência"],
+          ["Revisar","A equipe recebe o resumo e decide se deve solicitar uma nova certidão antes de liberar o cadastro.",["Conferido","Pedir renovação","Conferida","Conferida"],"Aguardando revisão"]
+        ],
+        estimate: "Cotação de licenças com IA",
+        id: "fornecedores",
+        label: "Documentos",
+        destination: "quote",
+        tab: "Certidões",
+        area: "documentos"
+      },
+      {
+        id: "triagem",
+        label: "Documentos",
+        name: "Segunda via de cobrança",
         example: "Solicitação 184",
-        symbol: "headset",
+        symbol: "file",
         intro: "Um cliente pede a segunda via de uma cobrança. Veja como a IA organiza a solicitação antes da resposta do atendente.",
         files: ["Canal","Assunto","Equipe","Resposta"],
         steps: [
@@ -279,92 +297,143 @@ window.IMBAS = {
           ["Classificar","A IA reconhece o pedido de segunda via e localiza a referência da cobrança na mensagem.",["E-mail","Segunda via","Financeiro","Pendente"],"Pedido identificado"],
           ["Encaminhar","O financeiro recebe o histórico e o registro da cobrança correspondente. A IA prepara uma resposta para conferência.",["E-mail","Segunda via","Financeiro","Rascunho"],"Chamado atribuído"],
           ["Responder","A pessoa responsável valida o destinatário, confere o documento e envia a resposta. O chamado fica registrado no histórico do cliente.",["E-mail","Segunda via","Financeiro","Enviada"],"Atendimento concluído"]
-        ]
-      },
-      {
-        id: "repasses",
-        label: "Marketplaces",
-        name: "Conferência de repasse",
-        example: "Pedido 567",
-        symbol: "cart",
-        intro: "Acompanhe uma venda de R$ 200,00 e descubra por que o repasse foi menor do que a equipe esperava.",
-        files: ["Valor da venda","Comissão","Frete","Repasse"],
-        steps: [
-          ["Importar","A integração consulta o pedido e identifica o valor da venda e a parcela do frete que cabe à loja.",["R$ 200,00","A calcular","R$ 10,00","Pendente"],"Venda registrada"],
-          ["Calcular","Com uma comissão prevista de R$ 20,00 e frete de R$ 10,00, o valor a receber seria de R$ 170,00.",["R$ 200,00","R$ 20,00","R$ 10,00","R$ 170,00"],"Repasse previsto"],
-          ["Comparar","O extrato do marketplace mostra uma comissão de R$ 25,00. O depósito efetivo foi de R$ 165,00.",["R$ 200,00","R$ 25,00","R$ 10,00","R$ 165,00"],"Diferença de R$ 5,00"],
-          ["Revisar","O financeiro recebe o pedido e o extrato vinculados para conferir a tarifa aplicada à categoria do produto.",["R$ 200,00","Revisar tarifa","R$ 10,00","R$ 165,00"],"Comissão em análise"]
-        ]
-      },
-      {
-        id:"contratos", label:"Advocacia", name:"Revisão de contrato", example:"Cláusula 8 · Renovação",
-        intro:"Compare duas versões de um contrato fictício. A IA destaca o que mudou para que o advogado confira a redação com o cliente.",
-        files:["Minuta original","Minuta revisada","Valor mensal","Renovação"],
-        steps:[
-          ["Receber","As duas versões do contrato de prestação de serviços chegam ao mesmo processo de revisão.",["Versão 1","Versão 2","A extrair","A extrair"],"2 versões recebidas"],
-          ["Localizar","A leitura encontra a cláusula 8 nas duas minutas. O aviso para impedir a renovação deve ser feito com a antecedência indicada em cada versão.",["Aviso de 30 dias","Aviso de 60 dias","R$ 2.000,00","Automática"],"Cláusula localizada"],
-          ["Comparar","O aviso passou de 30 para 60 dias. A renovação continua automática e o valor mensal permanece igual.",["30 dias","60 dias","Sem alteração","Sem alteração"],"Uma mudança de prazo"],
-          ["Revisar","O advogado verifica o trecho alterado e consulta o cliente antes de aceitar a mudança ou propor outra redação.",["Prazo anterior","Validar mudança","Conferido","Conferida"],"Revisão do advogado"]
         ],
-        estimate:"Solicitar diagnóstico jurídico", destination:"legalContact"
+        area: "documentos",
+        tab: "Segunda via"
       },
       {
-        id:"conciliacao", label:"Contabilidade", name:"Conciliação bancária", example:"Recebimentos · Março",
-        intro:"Veja como o escritório pode comparar os recebimentos registrados com o extrato e separar uma diferença para o contador analisar.",
-        files:["Recebimento 01","Recebimento 02","Recebimento 03","Recebimento 04"],
-        steps:[
+        id: "contabilidade",
+        label: "Contabilidade",
+        name: "Conciliação bancária",
+        example: "Recebimentos · Março",
+        intro: "Veja como o escritório pode comparar os recebimentos registrados com o extrato e separar uma diferença para o contador analisar.",
+        files: ["Recebimento 01","Recebimento 02","Recebimento 03","Recebimento 04"],
+        steps: [
           ["Importar","O sistema reúne quatro recebimentos do mês e as movimentações correspondentes do extrato bancário.",["R$ 850,00","R$ 1.250,00","R$ 420,00","R$ 600,00"],"R$ 3.120,00 registrados"],
           ["Vincular","A referência de cada recebimento permite localizar a entrada no extrato. A segunda entrada foi de R$ 1.200,00.",["R$ 850,00","R$ 1.200,00","R$ 420,00","R$ 600,00"],"R$ 3.070,00 no extrato"],
           ["Conferir","O segundo recebimento tem R$ 1.250,00 no sistema e R$ 1.200,00 no banco. Os outros três valores coincidem.",["Conciliado","Faltam R$ 50,00","Conciliado","Conciliado"],"Diferença de R$ 50,00"],
           ["Revisar","O contador consulta o comprovante e verifica a origem da diferença antes de autorizar qualquer ajuste no sistema.",["Conferido","Ver comprovante","Conferido","Conferido"],"Uma pendência no fechamento"]
         ],
-        estimate:"Solicitar diagnóstico contábil", destination:"accountingContact"
+        estimate: "Solicitar diagnóstico contábil",
+        destination: "accountingContact",
+        area: "contabilidade",
+        tab: "Conciliação"
+      },
+      {
+        id: "repasses",
+        area: "contabilidade",
+        tab: "Repasses",
+        label: "Contabilidade",
+        name: "Nota fiscal e repasse",
+        example: "Nota fiscal 567",
+        intro: "Compare a nota fiscal, o demonstrativo da venda e o extrato bancário para conferir a comissão cobrada.",
+        files: ["Nota fiscal","Comissão","Frete","Repasse"],
+        symbol: "file",
+        steps: [
+          ["Importar","O escritório compara a nota fiscal 567 com o demonstrativo de repasse da venda.",["R$ 200","A conferir","R$ 10","Pendente"],"Nota importada"],
+          ["Calcular","A comissão prevista é de R$ 20. Com o frete de R$ 10, o valor esperado é R$ 170.",["R$ 200","R$ 20","R$ 10","R$ 170"],"Repasse previsto"],
+          ["Conferir","A comissão aparece como R$ 25 no demonstrativo. A diferença é de R$ 5.",["R$ 200","R$ 25","R$ 10","R$ 165"],"Diferença de R$ 5"],
+          ["Revisar","O contador consulta o contrato de venda antes de classificar a diferença.",["R$ 200","Revisar","R$ 10","R$ 165"],"Conferir o contrato"]
+        ]
+      },
+      {
+        id: "advocacia",
+        label: "Advocacia",
+        name: "Revisão de contrato",
+        example: "Cláusula 8 · Renovação",
+        intro: "Compare duas versões de um contrato fictício. A IA destaca o que mudou para que o advogado confira a redação com o cliente.",
+        files: ["Minuta original","Minuta revisada","Valor mensal","Renovação"],
+        steps: [
+          ["Receber","As duas versões do contrato de prestação de serviços chegam ao mesmo processo de revisão.",["Versão 1","Versão 2","A extrair","A extrair"],"2 versões recebidas"],
+          ["Localizar","A leitura encontra a cláusula 8 nas duas minutas. O aviso para impedir a renovação deve ser feito com a antecedência indicada em cada versão.",["Aviso de 30 dias","Aviso de 60 dias","R$ 2.000,00","Automática"],"Cláusula localizada"],
+          ["Comparar","O aviso passou de 30 para 60 dias. A renovação continua automática e o valor mensal permanece igual.",["30 dias","60 dias","Sem alteração","Sem alteração"],"Uma mudança de prazo"],
+          ["Revisar","O advogado verifica o trecho alterado e consulta o cliente antes de aceitar a mudança ou propor outra redação.",["Prazo anterior","Validar mudança","Conferido","Conferida"],"Revisão do advogado"]
+        ],
+        estimate: "Solicitar diagnóstico jurídico",
+        destination: "legalContact",
+        area: "advocacia",
+        tab: "Contratos"
       }
     ]
   },
-  industry:{
-    title:"A fábrica envia sinais.",
-    intro:"Sensores conectados ajudam a identificar mudanças nas máquinas antes que a linha pare. Escolha uma leitura para ver como funciona.",
-    equipment:"Linha 02  /  Motor 04", cta:"Planejar meu projeto", topic:"monitoramento industrial com IoT",
-    channels:[
-      ["Vibração","mm/s",[2,3,2,4,4,3,6,5,4,3,4,6,5,6,5,8,7,6,8,9,11,8,10,12],0.4,"Uma mudança no padrão de vibração pode gerar uma ordem de inspeção."],
-      ["Temperatura","°C",[26,28,27,30,33,31,34,35,36,39,35,37,38,40,45,49,44,40,43,48,50,52,55,57],1,"Ao atingir o limite configurado, o sensor avisa a equipe responsável pelo equipamento."],
-      ["Energia","kW",[10,12,11,12,18,19,17,12,11,12,16,20,21,18,15,14,12,13,17,20,24,21,17,16],0.8,"O consumo por turno ajuda a localizar equipamentos ligados fora do horário de produção."]
+  industry: {
+    title: "O que precisa de revisão?",
+    intro: "A IA confere pedidos, fichas técnicas e laudos. Selecione um documento para ver o que a equipe analisa antes de aprovar a produção.",
+    equipment: "Revisões por dia",
+    cta: "Automatizar meu processo",
+    topic: "automação de documentos industriais com IA",
+    channels: [
+      [
+        "Pedidos",
+        "pedidos",
+        [2,3,2,4,4,3,6,5,4,3,4,6,5,6,5,8,7,6,8,9,11,8,10,12],
+        1,
+        "O sistema mostra diferenças entre a quantidade pedida e a ordem de produção."
+      ],
+      [
+        "Fichas",
+        "fichas",
+        [6,8,7,6,5,8,7,2,5,3,3,2,4,3,6,7,6,4,8,4,2,3,4,5],
+        1,
+        "A equipe verifica se o código da peça corresponde à revisão mais recente da ficha técnica."
+      ],
+      [
+        "Laudos",
+        "laudos",
+        [1,2,1,3,4,6,3,5,4,5,6,7,3,4,7,4,6,5,3,4,3,4,5,3],
+        1,
+        "Os laudos com campos ausentes ou valores fora da especificação ficam separados para a qualidade."
+      ]
     ]
   },
-  network:{
-    title:"Da fábrica ao destino.",
-    intro:"Acompanhe a localização, a saída e a chegada de cada carga. Escolha uma rota para consultar o último evento.",
-    label:"Rotas simuladas", places:{"Campinas":[-22.9,-47.06],"Santos":[-23.96,-46.33],"Recife":[-8.05,-34.88],"Manaus":[-3.12,-60.02],"Lisboa":[38.72,-9.14],"Miami":[25.76,-80.19],"Roterdã":[51.92,4.48]},
-    routes:[
-      ["Santos","Lisboa","Em trânsito","O sensor registrou a saída do porto de Santos. A equipe acompanha a temperatura do contêiner."],
-      ["Campinas","Manaus","Em inspeção","O volume chegou ao terminal. A equipe confere a etiqueta antes de liberar a próxima etapa."],
-      ["Recife","Miami","Entregue","O destinatário confirmou o recebimento. O comprovante ficou vinculado ao histórico do lote."]
-    ],links:[["Manaus","Recife"],["Recife","Lisboa"],["Miami","Roterdã"],["Miami","Manaus"],["Santos","Roterdã"]]
-  },
-  method:{
-    title:"Por onde começar?",
-    intro:"Estime quanto tempo uma tarefa repetitiva ocupa por mês. Esse é o ponto de partida para avaliar uma automação.",
-    volume:"Tarefas por mês", length:"Minutos por tarefa", unit:"h/mês", result:"Tempo dedicado hoje", note:"Estimativa de esforço, sem previsão de economia.", defaults:[300,8], max:[2000,60],
-    items:[
+  method: {
+    title: "Por onde começar?",
+    intro: "Estime quanto tempo uma tarefa repetitiva ocupa por mês. Esse é o ponto de partida para avaliar uma automação.",
+    volume: "Tarefas por mês",
+    length: "Minutos por tarefa",
+    unit: "h/mês",
+    result: "Tempo dedicado hoje",
+    note: "Estimativa de esforço, sem previsão de economia.",
+    defaults: [300,8],
+    max: [2000,60],
+    items: [
       ["Diagnóstico","Mapeamos uma rotina com quem a executa. Medimos tempo, volume e retrabalho para escolher o primeiro processo."],
       ["Desenho","Definimos quais dados serão usados, como os sistemas vão se comunicar e em que pontos a equipe precisa revisar o resultado."],
       ["Implantação","Testamos o fluxo com um grupo da equipe. Ajustamos as regras de exceção antes de ampliar o uso."],
       ["Acompanhamento","Treinamos os usuários e comparamos o processo com a linha de base. Novas melhorias partem dos resultados observados."]
     ]
   },
-  monitor:{
-    title:"Movimentação de cargas",filter:["Todas","Em trânsito","Atenção","Entregues"],columns:["Hora","Lote","Trecho","Carga","Situação"],
-    subtitle:"Eventos simulados", countLabel:"leituras de sensores",initial:624, label:"Tabela de movimentações de exemplo",interval:3700,
-    rows:[
-      ["15:48","IMB-028","Campinas / Santos","Componentes","Entregue",3],["15:41","IMB-041","Santos / Lisboa","Motores","Em trânsito",1],
-      ["15:36","IMB-032","Campinas / Manaus","Válvulas","Inspeção",2],["15:32","IMB-019","Recife / Miami","Sensores","Entregue",3],
-      ["15:24","IMB-025","Manaus / Recife","Circuitos","Em trânsito",1],["15:15","IMB-048","Santos / Roterdã","Ferramentas","Em trânsito",1],
-      ["15:02","IMB-038","Recife / Lisboa","Módulos","Desvio de rota",2]
+  monitor: {
+    title: "Painel de documentos",
+    filter: ["Todos","Em análise","Pendentes","Aprovados"],
+    columns: ["Hora","Código","Documento","Área","Situação"],
+    subtitle: "Exemplo de conferência",
+    countLabel: "documentos",
+    label: "Documentos fictícios por área e situação",
+    interval: 3700,
+    rows: [
+      ["15:48","OP-284","Ordem de produção","Indústria","Aprovado",3],
+      ["15:41","LC-046","Licença ambiental","Arquivo","Em análise",1],
+      ["15:36","NF-567","Nota fiscal","Contábil","Pendente",2],
+      ["15:32","CT-008","Contrato","Jurídico","Em análise",1],
+      ["15:24","FT-204","Ficha técnica","Indústria","Aprovado",3],
+      ["15:15","CR-115","Certidão","Arquivo","Pendente",2],
+      ["15:02","EX-021","Extrato bancário","Contábil","Aprovado",3]
     ]
   },
-  contact:{
-    title:"Vamos conectar sua operação?",
-    intro:"Conte à IMBAS qual processo você quer melhorar. O diagnóstico inicial é gratuito.",topic:"IA, automação ou IoT"
+  contact: {
+    title: "Qual documento dá mais trabalho?",
+    intro: "Conte como a sua equipe recebe, confere e aprova esse documento. A IMBAS avalia a rotina e propõe a primeira automação.",
+    topic: "automação de processos documentais"
+  },
+  archive: {
+    title: "Cada pasta tem um registro.",
+    intro: "O arquivo físico e o digital compartilham o mesmo cadastro. Escolha uma etapa para ver onde entram a IA e os leitores RFID.",
+    label: "Documentos e licenças",
+    items: [
+      ["Cadastro","Leitura com IA","Conferência no original","A IA extrai o número da licença, a unidade e o vencimento. A equipe confere os campos no documento de origem.","Ver gestão documental","docs"],
+      ["Arquivo físico","IoT e RFID","Retirada e devolução","No balcão, o leitor identifica a etiqueta da pasta. A equipe registra o setor responsável e confirma a devolução com outra leitura.","Simular o leitor RFID","rfid"],
+      ["Renovação","Prazos","Avisos antes do vencimento","Defina uma antecedência para o aviso. A pessoa responsável recebe a lista de anexos e confere as exigências do órgão.","Simular renovação","licenseDemo"]
+    ]
   }
 };

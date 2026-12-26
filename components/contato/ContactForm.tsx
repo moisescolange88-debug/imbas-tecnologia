@@ -10,16 +10,14 @@ export interface ContactFormProps {
 }
 
 const OPCOES_SERVICO = [
+  { id: 'industria', nome: 'Indústria', rotuloCompleto: 'Automação de pedidos e ordens de produção com IA' },
+  { id: 'documentos', nome: 'Documentos e licenças', rotuloCompleto: 'Gestão de documentos, arquivo físico com RFID e renovação de licenças' },
   { id: 'dossie', nome: 'Dossiê Societário', rotuloCompleto: 'Dossiê Societário e Histórico Empresarial' },
   { id: 'gestao', nome: 'Gestão Documental', rotuloCompleto: 'Gestão Documental e Cadastro de Fornecedores' },
-  { id: 'ia-contabil', nome: 'IA Contábil', rotuloCompleto: 'Automação e IA para Escritórios Contábeis' },
-  { id: 'juridico', nome: 'Advocacia Aumentada', rotuloCompleto: 'Pesquisa e IA para Escritórios Jurídicos' },
+  { id: 'ia-contabil', nome: 'Contabilidade', rotuloCompleto: 'Automação e IA para Escritórios Contábeis' },
+  { id: 'juridico', nome: 'Advocacia', rotuloCompleto: 'Pesquisa e IA para Escritórios Jurídicos' },
   { id: 'reforma', nome: 'Reforma Tributária', rotuloCompleto: 'Planejamento — Reforma Tributária' },
-  { id: 'industria', nome: 'Indústria e IoT', rotuloCompleto: 'Rastreamento e monitoramento industrial com IoT' },
-  { id: 'logistica', nome: 'Logística', rotuloCompleto: 'Rastreamento de cargas e gestão de entregas' },
-  { id: 'servicos', nome: 'Serviços', rotuloCompleto: 'Automação de atendimento e serviços' },
-  { id: 'marketplaces', nome: 'Marketplaces', rotuloCompleto: 'Integração de pedidos, estoque e repasses' },
-  { id: 'outro', nome: 'Outro', rotuloCompleto: 'Outra Demanda Especializada' },
+  { id: 'outro', nome: 'Outra demanda documental', rotuloCompleto: 'Outra demanda documental' },
 ]
 
 export default function ContactForm({
@@ -104,7 +102,7 @@ export default function ContactForm({
     if (!email.trim() || !email.includes('@') || !email.includes('.'))
       novosErros.email = 'Informe um e-mail corporativo válido'
     if (!objetivo.trim())
-      novosErros.objetivo = 'Descreva resumidamente o objetivo da pesquisa ou homologação'
+      novosErros.objetivo = 'Descreva o processo ou documento que precisa de atenção'
     if (!consentimento)
       novosErros.consentimento = 'É necessário concordar com os termos de privacidade LGPD'
     setErros(novosErros)
@@ -350,7 +348,7 @@ export default function ContactForm({
                   ? 'Ex.: Reconstituição de atos societários e alterações de sócios entre 2017 e 2023 para fins de instrução probatória em processo judicial...'
                   : servicoAtivo.includes('Gestão Documental')
                     ? 'Quero organizar as certidões para a homologação de um fornecedor.'
-                    : 'Descreva a rotina que deseja melhorar, os sistemas usados e o resultado que espera.'
+                    : 'Quais documentos sua equipe confere hoje? Que parte desse trabalho deseja automatizar?'
               }
             />
             {erros.objetivo && <span className="calc-error">{erros.objetivo}</span>}
@@ -368,7 +366,7 @@ export default function ContactForm({
               style={{ borderRadius: '20px', resize: 'vertical' }}
               value={documentos}
               onChange={e => setDocumentos(e.target.value)}
-              placeholder="Cole aqui a lista de certidões solicitadas, URL do edital de licitação ou portal homologador..."
+              placeholder="Liste os tipos de documento ou indique um edital público. Evite dados sigilosos."
             />
           </div>
 

@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Contato & Diagnóstico Empresarial · Imbas Tecnologia',
-  description: 'Fale com os especialistas da Imbas Tecnologia. Solicite diagnóstico para Dossiê Societário, Gestão Documental de Fornecedores e soluções de inteligência artificial.',
+  description: 'Automação de processos documentais com IA para a indústria, a contabilidade e a advocacia. Gestão de documentos e licenças.',
   alternates: { canonical: '/contato' },
   openGraph: {
     title: 'Contato & Diagnóstico Empresarial · Imbas Tecnologia',
-    description: 'Solicite análise de Dossiê Societário, Gestão Documental de Fornecedores e automação inteligente para sua empresa.',
+    description: 'Automação de processos documentais com IA para a indústria, a contabilidade e a advocacia. Gestão de documentos e licenças.',
     url: '/contato',
   },
 }

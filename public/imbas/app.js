@@ -12,7 +12,7 @@ const storyControls=()=>`<div class="sequence" role="group" aria-label="${ui.dem
 const storyCopy=()=>`<div class="story-copy" aria-live="polite"><div class="mono story-position"></div><h2></h2><p></p></div>`;
 const pausedIcon=`<span class="circle">${icon('play',14)}</span>`;
 const bars=()=>`<div class="counter mono"><span class="current">01</span><span class="divider">/</span>${num(chapters.length)}<span class="ticks">${chapters.map((x,i)=>`<i class="${!i?'on':''}"></i>`).join('')}</span></div>`;
-const routes=network.routes.map(([a,b])=>`${a} <span>—</span> ${b}`);
+const archiveSteps=archive.items.map(([a,b])=>`${a} <span>/</span> ${b}`);
 render(`<nav class="rail" aria-label="${ui.chapters}">${chapters.map(([id,s],i)=>`<a href="#${id}" aria-label="${s}"><span>${num(i+1)} ${s}</span></a>`).join('')}</nav>
 <main id="main">
 ${section(0,'hero',`<div class="hero-view">
@@ -32,7 +32,7 @@ ${section(0,'hero',`<div class="hero-view">
 </div>`)}
 ${section(1,'journey',`<div class="story-view">
   ${storyImages()}
-  <div class="story-top">${tag(1)}<button class="film-open lot-video" aria-label="${ui.demoTitle}">${pausedIcon}Ver sequência</button></div>
+  <div class="story-top">${tag(1)}<button class="film-open process-video" aria-label="${ui.demoTitle}">${pausedIcon}Ver sequência</button></div>
   ${storyCopy()}
   <div class="story-base"><span class="mono">${story.route}</span>${storyControls()}</div>
 </div>`)}
@@ -57,11 +57,10 @@ ${section(4,'page factory',`
     ${pill(wapp(industry.topic),industry.cta)}
   </div>`)}
 ${section(5,'page network',`
-  <div class="globe-art"><canvas id="globe" role="img" aria-label="${network.label}"></canvas></div>
-  <div class="net-copy">${tag(5)}${title(network.title)}<p>${network.intro}</p>
-  <div class="route-list"><div class="mono led">${network.label}</div>
-  ${choose('routes',routes,network.label)}
-  <div class="route-info" aria-live="polite"><h3></h3><p></p></div></div></div>`)}
+  <div class="archive-art">${pic('imbas-fornecedores','Pasta metálica com documentos conferidos.')}<span class="rf-waves" aria-hidden="true"></span></div>
+  <div class="net-copy">${tag(5)}${title(archive.title)}<p>${archive.intro}</p>
+  <div class="route-list">${choose('archive-steps',archiveSteps,archive.label)}
+  <div class="route-info" aria-live="polite"><h3></h3><p></p><a class="textlink"></a></div></div></div>`)}
 ${section(6,'page method',`
   ${tag(6)}
   <div class="method-layout"><div>
@@ -79,7 +78,7 @@ ${section(6,'page method',`
 ${section(7,'page monitor',`
   ${tag(7)}<div class="board-head">${title(board.title)}<div class="mono led">${board.subtitle}</div></div>
   <div class="filters">${choose('filters',board.filter,chapters[7][1])}<span class="mono"><b id="read-count"></b> ${board.countLabel}</span></div>
-  <div id="trace-shipment-table"><table aria-label="${board.label}">
+  <div id="document-table"><table aria-label="${board.label}">
     <thead><tr>${board.columns.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody></tbody>
   </table></div>
   <div class="mono legend">${ui.demoLabel}</div>`)}
@@ -113,12 +112,11 @@ function plot(t=0){
   $('.readings strong').innerHTML=`${format(arr.at(-1)*factor)} <small>${unit}</small>`;
 }
 group('#channels',i=>{channel=i;$('.telemetry p').textContent=industry.channels[i][4];plot()});
-let route=0;
-group('#routes',i=>{
-  route=i;
-  const [,,state,desc]=network.routes[i];
+group('#archive-steps',i=>{
+  const [,,state,desc,label,url]=archive.items[i];
   $('.route-info h3').textContent=state;$('.route-info p').textContent=desc;
-  window.dispatchEvent(new Event('routechange'));
+  $('.route-info a').textContent=label;$('.route-info a').href=link(url);
+  $('.archive-art').dataset.mode=i;
 });
 function estimate(){
   const values=$$('.calc input').map((e,i)=>{
@@ -128,18 +126,17 @@ function estimate(){
 }
 $$('.calc input').forEach(e=>e.oninput=estimate);estimate();
 $$('.method details').forEach(el=>el.ontoggle=()=>{if(el.open)$$('.method details').forEach(d=>{if(d!==el)d.open=false})});
-let eventFilter=0,readCount=board.initial;
+let readCount=board.rows.length;
+const showCount=()=>$('#read-count').textContent=format(readCount);
 group('#filters',i=>{
-  eventFilter=i;
+  readCount=board.rows.filter(r=>!i||r[5]===i).length;showCount();
   $('tbody').innerHTML=board.rows.filter(r=>!i||r[5]===i).map(r=>`<tr>${r.slice(0,5).map((s,k)=>`<td data-label="${board.columns[k]}">${s}</td>`).join('')}</tr>`).join('');
 });
 const onScreen=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
-const showCount=()=>$('#read-count').textContent=format(readCount);
-showCount();
 setInterval(()=>{
   if(reduced||document.hidden||$('dialog[open]'))return;
   if(onScreen($('.telemetry')))plot(Math.floor(performance.now()/board.interval)%industry.channels[channel][2].length);
-  if(onScreen($('.monitor'))){readCount++;showCount()}
+
 },board.interval);
 
 const journey=$('.journey'), film=$('#film'), total=story.steps.length;
@@ -188,7 +185,7 @@ function tickFilm(now){
   if(filmTime>=duration)toggleFilm(false);else frame=requestAnimationFrame(tickFilm);
 }
 $('.playback').onclick=()=>toggleFilm(!playing);
-$('.lot-video').onclick=()=>{
+$('.process-video').onclick=()=>{
   if(!$('.slide',film))$('.viewer').innerHTML=storyImages();
   filmTime=0;film.showModal();showFrame();toggleFilm(!reduced);
 };

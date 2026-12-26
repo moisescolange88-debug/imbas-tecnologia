@@ -8,6 +8,8 @@ export default function GestaoDocumentalPage() {
   useOghamStrips()
 
   const indicacoes = [
+    'Equipes que precisam saber qual setor retirou uma pasta física e conferir os anexos na devolução',
+    'Empresas com licenças, alvarás e protocolos de renovação distribuídos entre várias unidades',
     'Empresas que pretendem fornecer para indústrias, hospitais, condomínios, redes varejistas ou grandes grupos empresariais',
     'Empresas que precisam preencher portais de homologação e qualificação de fornecedores',
     'Participantes ativos de processos de cotação, contratação, concorrência comercial e RFPs',
@@ -19,6 +21,10 @@ export default function GestaoDocumentalPage() {
   ]
 
   const oQueFazemos = [
+    'Leitura assistida por IA de datas, números de registro e unidades nos documentos recebidos',
+    'Vínculo entre o cadastro digital e a etiqueta RFID de cada pasta física',
+    'Registro de retirada e devolução no balcão, com conferência do setor e dos anexos',
+    'Organização dos documentos e protocolos de renovação de licenças e alvarás',
     'Levantamento criterioso das exigências de cada cliente, contrato ou portal homologador',
     'Elaboração de checklist personalizado por cliente ou edital de compras',
     'Organização de documentos societários, fiscais e cadastrais vigentes',
@@ -122,7 +128,7 @@ export default function GestaoDocumentalPage() {
         <div className="wrap">
           <div style={{ marginBottom: 28 }}>
             <a
-              href="/solucoes"
+              href="/solucoes#documentos"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -143,21 +149,21 @@ export default function GestaoDocumentalPage() {
           <div className="serv-hero-grid">
             <div>
               <p className="eyebrow">
-                <span className="glyph">᚛</span> Homologação & Regularidade de Fornecedores <span className="glyph">᚜</span>
+                <span className="glyph">᚛</span> Arquivo físico e digital <span className="glyph">᚜</span>
               </p>
               <h1>
-                Gestão Documental e <span className="lit">Cadastro de Fornecedores</span>
+                Gestão de documentos <span className="lit">e licenças</span>
               </h1>
               <p className="lede">
-                Organizamos documentos, controlamos vencimentos e acompanhamos cadastros de fornecedores. Sua empresa fica permanentemente preparada para homologações, renovações contratuais e novas oportunidades comerciais sem atrasos operacionais.
+                A IMBAS organiza licenças, certidões e documentos de fornecedores por empresa e unidade. A IA identifica dados e vencimentos para a equipe conferir antes de salvar cada registro.
               </p>
 
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 32, alignItems: 'center' }}>
                 <a className="btn btn-gold" href="#solicitar">
-                  Solicitar Diagnóstico Documental
+                  Solicitar diagnóstico
                 </a>
-                <a className="btn btn-ghost" href="#como-funciona">
-                  Conhecer o Método Contínuo
+                <a className="btn btn-ghost" href="/?demo=licencas#plataforma">
+                  Simular renovação
                 </a>
               </div>
             </div>
@@ -171,17 +177,20 @@ export default function GestaoDocumentalPage() {
                 borderLeft: '3px solid var(--emerald)',
               }}
             >
-              <span className="card-tag">Governança Comercial</span>
+              <span className="card-tag">IoT para documentos</span>
               <h3 style={{ fontSize: '1.45rem', margin: '14px 0 10px', color: 'var(--ink)' }}>
-                Risco Zero de Bloqueio em Portais
+                Quem retirou a pasta?
               </h3>
               <p style={{ fontSize: '0.94rem', color: 'var(--ink-72)', lineHeight: 1.68 }}>
-                Centralizamos certidões federais, estaduais e municipais, balanços e atestados técnicos em repositório digital seguro com monitoramento de validade contínuo, proativo e preventivo.
+                Uma etiqueta RFID identifica a pasta física. No balcão, a equipe lê a etiqueta e registra a retirada no cadastro digital. Na devolução, confere os anexos e faz uma nova leitura.
               </p>
               <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--line-soft)' }}>
-                <span style={{ fontSize: '12.5px', letterSpacing: '.04em', color: 'var(--emerald-text)', fontWeight: 600, display: 'block', lineHeight: 1.5, wordBreak: 'break-word' }}>
-                  ✦ Portais privados (Ariba, Coupa, Nimbi) e públicos (SICAF)
-                </span>
+                <a className="btn btn-gold" href="/?demo=documentos#plataforma">
+                  Simular leitura RFID
+                </a>
+                <p style={{ marginTop: 14, fontSize: '0.9rem' }}>
+                  O exemplo usa uma pasta fictícia. A implantação no arquivo requer etiquetas, leitores e integração com o cadastro.
+                </p>
               </div>
             </div>
           </div>
@@ -189,19 +198,19 @@ export default function GestaoDocumentalPage() {
           {/* BARRA DE MÉTRICAS / DESTAQUES */}
           <div className="serv-stats-bar">
             <div className="serv-stat-item">
-              <span className="serv-stat-num">Zero</span>
-              <span className="serv-stat-label">Bloqueios de Pagamento</span>
-              <span className="serv-stat-desc">Certidões vigentes evitam retenção de faturamento e travamento de pedidos.</span>
+              <span className="serv-stat-num">IA</span>
+              <span className="serv-stat-label">Conferência de documentos</span>
+              <span className="serv-stat-desc">Confira o número, a unidade e o vencimento no documento de origem.</span>
             </div>
             <div className="serv-stat-item">
-              <span className="serv-stat-num">Amplo</span>
-              <span className="serv-stat-label">SICAF & Redes Privadas</span>
-              <span className="serv-stat-desc">Homologação em portais de grandes compradores e setor público.</span>
+              <span className="serv-stat-num">RFID</span>
+              <span className="serv-stat-label">Arquivo físico</span>
+              <span className="serv-stat-desc">Consulte a última leitura e o setor que recebeu a pasta.</span>
             </div>
             <div className="serv-stat-item">
-              <span className="serv-stat-num">30d</span>
-              <span className="serv-stat-label">Alerta Antecipado</span>
-              <span className="serv-stat-desc">Reemissão programada e controle antes do vencimento das certidões.</span>
+              <span className="serv-stat-num">30 dias</span>
+              <span className="serv-stat-label">Exemplo de aviso</span>
+              <span className="serv-stat-desc">A equipe escolhe a antecedência do aviso para cada licença.</span>
             </div>
           </div>
         </div>
@@ -218,7 +227,7 @@ export default function GestaoDocumentalPage() {
           <div className="section-head reveal">
             <p className="eyebrow"><span className="glyph">ᚑ</span> Casos de Aplicação</p>
             <h2>Quando a gestão documental é indicada?</h2>
-            <p>Cenários operacionais onde o vencimento de uma certidão custa contratos, homologações ou retenção de faturamento.</p>
+            <p>Veja em quais situações um cadastro único ajuda a reunir documentos e organizar prazos.</p>
           </div>
 
           <div className="serv-indicator-grid">
@@ -368,7 +377,7 @@ export default function GestaoDocumentalPage() {
       {/* SEGURANÇA E AUTORIZAÇÕES & OBSERVAÇÕES */}
       <section className="section-pad" style={{ background: 'var(--surface)' }}>
         <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 32 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 32 }}>
             <div
               className="card reveal"
               style={{
@@ -415,16 +424,16 @@ export default function GestaoDocumentalPage() {
         <div className="wrap">
           <div className="reveal" style={{ maxWidth: '44rem', margin: '0 auto 56px' }}>
             <p className="eyebrow"><span className="glyph">ᚓ</span> Diagnóstico Documental</p>
-            <h2>Sua empresa precisa organizar ou atualizar um cadastro de fornecedor?</h2>
+            <h2>Como sua equipe organiza os documentos hoje?</h2>
             <p>
-              Envie a relação de documentos, o edital de licitação ou o link do portal com as exigências. Faremos uma avaliação preliminar e apresentaremos o escopo do serviço e o cronograma.
+              Conte quais documentos circulam entre setores e quais prazos você precisa controlar.
             </p>
           </div>
 
           <ContactForm
-            servicoInicial="Gestão Documental e Cadastro de Fornecedores"
-            titulo="Solicitar Diagnóstico Documental"
-            subtitulo="Envie os dados básicos da sua empresa e a demanda de homologação para receber o plano de ação."
+            servicoInicial="documentos"
+            titulo="Solicitar diagnóstico"
+            subtitulo="Descreva a rotina e os tipos de arquivo que sua equipe utiliza."
           />
         </div>
       </section>

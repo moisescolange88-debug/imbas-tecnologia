@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: '%s · Imbas Tecnologia',
   },
   description:
-    'Transformação digital com IA para escritórios de contabilidade, advocacia, empresas de marketplace e de serviços. Base de conhecimento de licenças ANVISA e CETESB com cotação por IA.',
+    'Automação de processos documentais com IA para a indústria, a contabilidade e a advocacia. Gestão de documentos e licenças.',
   keywords: ['ANVISA', 'CETESB', 'licenciamento', 'licenciamento ambiental', 'AFE', 'CBFP', 'LO', 'LI', 'LP', 'cotação', 'IA'],
   alternates: { canonical: '/' },
   openGraph: {

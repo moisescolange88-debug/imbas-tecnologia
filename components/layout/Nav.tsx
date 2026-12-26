@@ -13,26 +13,10 @@ const sectionLinks = [
 
 /** Soluções e serviços especializados */
 const solutionLinks = [
-  {
-    href: '/solucoes/dossie-societario',
-    label: 'Dossiê Societário',
-    hint: 'Reconstituição histórica, quadro societário e atos da Junta',
-  },
-  {
-    href: '/solucoes/gestao-documental',
-    label: 'Gestão Documental',
-    hint: 'Cadastro de fornecedores, certidões e homologação SICAF',
-  },
-  {
-    href: '/solucoes/reforma-tributaria',
-    label: 'Reforma Tributária',
-    hint: 'Transição CBS, IBS, IS — LC 214/2025',
-  },
-  {
-    href: '/solucoes',
-    label: 'Ver todas as soluções',
-    hint: 'IA, automação e IoT por segmento',
-  },
+  { href: '/solucoes#industria', label: 'Indústria', hint: 'Pedidos, ordens de produção e laudos com IA' },
+  { href: '/solucoes#documentos', label: 'Documentos e licenças', hint: 'Arquivo físico com RFID, certidões e renovações' },
+  { href: '/solucoes#contabilidade', label: 'Contabilidade', hint: 'Notas fiscais, extratos e fechamento mensal' },
+  { href: '/solucoes#advocacia', label: 'Advocacia', hint: 'Intimações, contratos, minutas e dossiês' },
 ]
 
 /** Ferramentas agrupadas */
@@ -74,7 +58,7 @@ export default function Nav() {
   const toolsRef = useRef<HTMLLIElement>(null)
   const toolsBtnRef = useRef<HTMLButtonElement>(null)
 
-  const isSolution = solutionLinks.some(l => pathname === l.href)
+  const isSolution = pathname === '/solucoes' || pathname.startsWith('/solucoes/')
   const isTool = toolLinks.some(l => pathname === l.href)
 
   // Fecha tudo ao navegar.
@@ -154,10 +138,7 @@ export default function Nav() {
 
   const mobileLinks = [
     { href: '/', label: 'Início' },
-    { href: '/solucoes/dossie-societario', label: 'Dossiê Societário' },
-    { href: '/solucoes/gestao-documental', label: 'Gestão Documental' },
-    { href: '/solucoes/reforma-tributaria', label: 'Reforma Tributária' },
-    { href: '/solucoes', label: 'Todas as Soluções' },
+    ...solutionLinks,
     ...sectionLinks,
     { href: '/calculos', label: 'Calculadora Trabalhista' },
     { href: '/conhecimento/licenciamento', label: 'Licenças ANVISA & CETESB' },

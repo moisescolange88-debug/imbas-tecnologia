@@ -24,20 +24,17 @@ export default function Footer() {
             </span>
           </a>
           <p>
-            Transformação digital com inteligência artificial para escritórios de contabilidade, advocacia, empresas de
-            marketplace e de serviços.
+            Automação de processos documentais com IA para a indústria, a contabilidade e a advocacia. Gestão de documentos e licenças.
           </p>
         </div>
         <div className="foot-cols">
           <div className="foot-col">
             <h4>Soluções</h4>
             <ul>
-              <li><Link href="/solucoes/dossie-societario">Dossiê Societário</Link></li>
-              <li><Link href="/solucoes/gestao-documental">Gestão Documental</Link></li>
-              <li><Link href="/solucoes/reforma-tributaria">Reforma Tributária</Link></li>
-              <li><a href="/solucoes#contabilidade">Contabilidade com IA</a></li>
-              <li><a href="/solucoes#advocacia">Advocacia Aumentada</a></li>
-              <li><a href="/solucoes#marketplaces">Marketplaces Autônomos</a></li>
+              <li><a href="/solucoes#industria">Indústria</a></li>
+              <li><a href="/solucoes#documentos">Documentos e licenças</a></li>
+              <li><a href="/solucoes#contabilidade">Contabilidade</a></li>
+              <li><a href="/solucoes#advocacia">Advocacia</a></li>
             </ul>
           </div>
           <div className="foot-col">

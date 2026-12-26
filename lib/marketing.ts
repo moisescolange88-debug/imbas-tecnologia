@@ -3,11 +3,11 @@ export function marketingPage(page: 'inicio' | 'solucoes') {
   const isCatalog = page === 'solucoes'
   const canonical = 'https://imbas-tecnologia.vercel.app' + (isCatalog ? '/solucoes' : '/')
   const title = isCatalog
-    ? 'Soluções por segmento | IMBAS Tecnologia'
-    : 'IMBAS Tecnologia — IA, automação e IoT industrial'
+    ? 'Soluções por área | IMBAS Tecnologia'
+    : 'IMBAS Tecnologia — IA e automação de documentos'
   const description = isCatalog
-    ? 'Conheça as soluções da IMBAS para advocacia, contabilidade, indústria, logística, empresas de serviços, marketplaces e fornecedores.'
-    : 'IA e automação para escritórios de advocacia e contabilidade, empresas de serviços e indústrias com rastreamento IoT.'
+    ? 'Conheça as soluções de automação industrial, gestão de documentos e licenças, contabilidade e advocacia da IMBAS.'
+    : 'Automação de processos documentais com IA para a indústria, a contabilidade e a advocacia. Gestão de documentos e licenças.'
   const scripts = ['config', 'simuladores', 'shared', ...(isCatalog ? ['solucoes'] : ['app', 'motion'])]
   const markup = `<!doctype html>
 <html lang="pt-BR">

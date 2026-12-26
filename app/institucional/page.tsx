@@ -408,9 +408,7 @@ export default function HomePage() {
             </h1>
             <div className="pixel-hero__bottom-row">
               <p className="lede">
-                A Imbas Tecnologia conduz a <strong>transformação digital com inteligência artificial</strong> de
-                escritórios de contabilidade, advocacia, marketplaces e serviços — automatizando o repetitivo para sua
-                equipe exercer o que nenhuma máquina tem: julgamento.
+                Automação de processos documentais com IA para a indústria, a contabilidade e a advocacia. Gestão de documentos e licenças.
               </p>
               <div className="hero-actions">
                 <Link className="btn btn-gold" href="/contato">
@@ -478,11 +476,11 @@ export default function HomePage() {
             </p>
             <h2>
               <PixelFormText
-                text="Soluções completas: seus dados e documentos transformados em vantagem."
-                highlight="vantagem."
+                text="Automação para cada tipo de documento."
+                highlight="documento."
               />
             </h2>
-            <p>Cada prática tem seus próprios rituais. Desenhamos a IA em torno deles — nunca o contrário.</p>
+            <p>Escolha uma área para ver como a IMBAS organiza, confere e encaminha os documentos.</p>
           </div>
 
           {/* 2x2 Verticais de IA */}
@@ -559,22 +557,17 @@ export default function HomePage() {
                 </svg>
                 <span className="card-num">03</span>
               </div>
-              <h3>Transformação sob medida</h3>
-              <span className="card-tag">Empresas de serviços</span>
-              <p>
-                Para negócios que sentem que trabalham para os próprios sistemas — e não o contrário. Redesenhamos a
-                operação com IA no centro.
-              </p>
+              <h3>IA para a indústria</h3>
+              <span className="card-tag">Pedidos e produção</span>
+              <p>A IA compara o pedido, a proposta e a ficha técnica antes de preencher a ordem de produção.</p>
               <ul>
-                <li>Diagnóstico de maturidade digital</li>
-                <li>Integração de sistemas e eliminação de retrabalho</li>
-                <li>Copilotos de IA treinados no seu negócio</li>
-                <li>Capacitação da equipe para a nova operação</li>
+                <li>Extração de dados de pedidos em PDF</li>
+                <li>Conferência de quantidades e códigos</li>
+                <li>Revisão de fichas técnicas e laudos</li>
+                <li>Envio de ordens aprovadas ao ERP</li>
               </ul>
               <div className="card-footer">
-                <Link className="card-link" href="/contato?servico=outro">
-                  Solicitar diagnóstico <span aria-hidden="true">→</span>
-                </Link>
+                <a className="card-link" href="/solucoes#industria">Conhecer a solução <span aria-hidden="true">→</span></a>
               </div>
             </article>
 
@@ -591,22 +584,17 @@ export default function HomePage() {
                 </svg>
                 <span className="card-num">04</span>
               </div>
-              <h3>Marketplace autônomo</h3>
-              <span className="card-tag">Empresas de marketplace</span>
-              <p>
-                Vender em cinco canais não pode custar cinco operações. A IA concilia, integra e responde — enquanto seu
-                time cuida de crescer.
-              </p>
+              <h3>Documentos e licenças</h3>
+              <span className="card-tag">Gestão de arquivos</span>
+              <p>Vincule pastas físicas ao cadastro digital de cada unidade e organize os comprovantes antes da renovação.</p>
               <ul>
-                <li>Conciliação de repasses, taxas e comissões por canal</li>
-                <li>Integração de pedidos, estoque e emissão fiscal</li>
-                <li>Precificação dinâmica assistida por IA</li>
-                <li>Atendimento e pós-venda automatizados</li>
+                <li>Leitura de certidões e licenças</li>
+                <li>Arquivo físico com etiquetas RFID</li>
+                <li>Conferência de anexos e vencimentos</li>
+                <li>Preparação do pedido de renovação</li>
               </ul>
               <div className="card-footer">
-                <Link className="card-link" href="/contato?servico=outro">
-                  Solicitar diagnóstico <span aria-hidden="true">→</span>
-                </Link>
+                <a className="card-link" href="/solucoes#documentos">Conhecer a solução <span aria-hidden="true">→</span></a>
               </div>
             </article>
           </div>

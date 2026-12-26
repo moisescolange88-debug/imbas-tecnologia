@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Gestão Documental e Cadastro de Fornecedores · Imbas Tecnologia',
-  description: 'Mantenha sua empresa preparada para vender, faturar e renovar contratos. Centralização de exigências, controle de certidões e homologação em portais de clientes e SICAF.',
+  title: 'Gestão de documentos e licenças · Imbas Tecnologia',
+  description: 'Gestão de licenças, certidões e documentos de fornecedores. Leitura com IA, avisos de renovação e arquivo físico com etiquetas RFID.',
   keywords: [
+    'arquivo físico com RFID',
+    'renovação de licenças e alvarás',
     'gestão documental de fornecedores',
     'cadastro e homologação de fornecedores',
     'controle de certidões empresariais',
@@ -16,8 +18,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/solucoes/gestao-documental' },
   openGraph: {
-    title: 'Gestão Documental e Cadastro de Fornecedores · Imbas Tecnologia',
-    description: 'Organizamos documentos, controlamos vencimentos e acompanhamos cadastros de fornecedores para que sua empresa nunca perca uma oportunidade.',
+    title: 'Gestão de documentos e licenças · Imbas Tecnologia',
+    description: 'Gestão de licenças, certidões e documentos de fornecedores. Leitura com IA, avisos de renovação e arquivo físico com etiquetas RFID.',
     url: '/solucoes/gestao-documental',
   },
 }

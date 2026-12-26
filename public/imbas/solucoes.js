@@ -1,12 +1,16 @@
 
 "use strict";
-const sectorIndex=()=>Math.max(0,segments.findIndex(s=>s.id===location.hash.slice(1)));
+function sectorIndex(){
+  const id=location.hash.slice(1);
+  const area=['fornecedores','licencas','arquivo'].includes(id)?'documentos':id;
+  return Math.max(0,segments.findIndex(s=>s.id===area));
+}
 const segmentPicker=()=>`
-  <div class="segment-list" role="tablist" aria-label="Segmentos">
+  <div class="segment-list" role="tablist" aria-label="Áreas de atuação">
     ${segments.map(s=>`<button type="button" role="tab" id="tab-${s.id}" aria-controls="sector-panel">${icon(s.symbol,21)}${s.label}</button>`).join('')}
   </div>
   <div class="segment-mobile">
-    <label for="segment-choice">Seu segmento</label>
+    <label for="segment-choice">Área</label>
     <select id="segment-choice">${segments.map(s=>`<option value="${s.id}">${s.label}</option>`).join('')}</select>
     ${icon('down',18)}
   </div>`;
@@ -30,12 +34,12 @@ const servicePanel=area=>`
   </div>`;
 render(`<main id="main">
   <div class="directory">
-    <h1>Soluções por segmento<em>.</em></h1>
+    <h1>Soluções por área<em>.</em></h1>
     ${segmentPicker()}
     <article class="office" id="sector-panel" role="tabpanel" tabindex="0"></article>
   </div>
   ${demonstration()}
-  <div class="other-segments"><button class="pill outline" type="button">${icon('down',15)}Escolher outro segmento</button></div>
+  <div class="other-segments"><button class="pill outline" type="button">${icon('down',15)}Escolher outra área</button></div>
 </main>`);
 $('#top').classList.add('solid');
 const showDemo=setupDemo(),tabs=$$('.segment-list button'),dropdown=$('#segment-choice');
