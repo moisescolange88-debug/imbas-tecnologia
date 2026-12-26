@@ -24,7 +24,7 @@ window.IMBAS = {
     progress:"Progresso da leitura", toolsTitle:"Ferramentas da IMBAS", demoLabel:"Dados ilustrativos", origin:"Origem", destination:"Destino"
   },
   chapters: [
-    ["inicio","Início"],["jornada","Rastreamento IoT"],["solucoes","Soluções"],["plataforma","Demonstrações"],
+    ["inicio","Início"],["jornada","Rastreamento IoT"],["solucoes","Soluções"],["plataforma","Vídeos e simulações"],
     ["industria","Indústria 4.0"],["rede","Logística"],["metodo","Método"],["monitor","Monitoramento"],["contato","Contato"]
   ],
   navigation:[0,2,3,6],
@@ -223,7 +223,7 @@ window.IMBAS = {
     }
   ],
   platform:{
-    title:"Veja a tecnologia em ação.",
+    title:"Automações na prática.",
     intro:"Veja como a IA pode conferir os documentos de um fornecedor. Selecione uma etapa para acompanhar a análise.",
     name:"Análise documental", example:"Cadastro 046", process:"Etapas da análise", step:"Etapa", next:"Próxima etapa", reset:"Reiniciar exemplo",
     files:["Contrato social","Certidão de regularidade","Licença ambiental","Ficha de cadastro"],

@@ -50,10 +50,31 @@ const portal=`<a class="portal" href="${link('portal')}">${icon('client',17)}${u
 const styles=document.documentElement.style;
 Object.entries(C.theme).forEach(([k,v])=>styles.setProperty('--'+k,v));
 
+const studioMarkup=()=>`
+  <div class="studio">
+    <div class="movie-column">
+      <div class="cinema">
+        <video id="demo-movie" preload="none" playsinline aria-describedby="demo-caption"></video>
+        <button type="button" class="play-demo">
+          <img loading="lazy" decoding="async" width="1280" height="720" alt="">
+          <span class="play-halo">${icon('play',30)}</span>
+          <span class="length mono">00:20</span>
+        </button>
+      </div>
+      <div class="movie-meta">
+        <button class="walk-open" aria-controls="demo-steps" aria-expanded="false">${icon('layers',18)}Ver passo a passo</button>
+        <a class="movie-save" download>Baixar MP4</a>
+      </div>
+      <p id="demo-caption"></p>
+      <p class="media-warning" role="status" hidden>O vídeo não abriu. Use o link para baixar o MP4 ou acompanhe o passo a passo.</p>
+    </div>
+    <div class="lab"></div>
+  </div>`;
 const demonstration=()=>section(3,'page platform',`
-  ${directory?'<div class="tag mono">Exemplo prático</div><h2 class="demo-title"></h2>':tag(3)+title(platform.title)}
+  ${directory?'<div class="tag mono">Vídeo e simulação</div><h2 class="demo-title"></h2>':tag(3)+title(platform.title)}
   ${directory?'':choose("example-switch",segments.map(s=>s.label),platform.selector)}
-  <div class="platform-grid">
+  ${studioMarkup()}
+  <div id="demo-steps" hidden><div class="platform-grid">
     <div class="review"><p>${platform.intro}</p><div class="review-steps" role="group" aria-label="${platform.process}">
       ${platform.steps.map(([step],i)=>`<button aria-pressed="${!i}"><span class="mono">${num(i+1)}</span>${step}</button>`).join('')}
     </div><a class="textlink" href="${link('quote')}">${platform.estimate}</a></div>
@@ -65,7 +86,7 @@ const demonstration=()=>section(3,'page platform',`
         <div class="dash-result" aria-live="polite"><div><h3></h3><p></p></div><button class="pill outline" id="step-next"></button></div>
       </div>
     </div>
-  </div>`);
+  </div></div>`);
 function render(content,extra=""){
   $('#app').innerHTML=`
   <a class="skip" href="#main">${ui.skip}</a>
@@ -150,8 +171,78 @@ function setupDemo(){
     $('.dash-result h3').textContent=result;$('.dash-result p').textContent=desc;
     $('#step-next').textContent=i===activeExample.steps.length-1?platform.reset:platform.next;
   });
+  const movie=$('#demo-movie'),start=$('.play-demo'),walk=$('.walk-open'),expanded=$('#demo-steps');
+  const hideMovie=()=>{
+    movie.pause();
+    movie.removeAttribute('src');
+    movie.removeAttribute('controls');
+    movie.load();
+    movie.hidden=true;
+    start.hidden=false;
+    $('.media-warning').hidden=true;
+  };
+  function setWalk(show){
+    walk.setAttribute('aria-expanded',show);
+    expanded.hidden=!show;
+    walk.innerHTML=icon('layers',18)+(show?'Ocultar passo a passo':'Ver passo a passo');
+  }
+  walk.onclick=()=>{
+    const show=expanded.hidden;
+    setWalk(show);
+    if(show){
+      movie.pause();
+      expanded.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
+      $('.review-steps [aria-pressed=true]').focus({preventScroll:true});
+    }
+  };
+  function explain(i){
+    $('#demo-caption').textContent=activeExample.steps[i][1];
+  }
+  function showCover(area){
+    hideMovie();
+    setWalk(false);
+    const url=`${base}filmes/${area.id}`;
+    const caption=`${area.label} · ${activeExample.name}`;
+    $('.movie-save').href=url+'.mp4';
+    $('.movie-save').download='IMBAS-'+area.id+'.mp4';
+    $('.movie-save').setAttribute('aria-label',`Baixar vídeo de ${area.label} em MP4`);
+    $('img',start).src=url+'.webp';
+    start.setAttribute('aria-label',`Assistir ao vídeo de ${area.label}. ${activeExample.name}, 20 segundos`);
+    movie.setAttribute('aria-label',caption);
+    $('#demo-caption').textContent=activeExample.intro;
+    Simuladores.render($('.lab'),area.id);
+  }
+  function playbackError(){
+    if(!movie.hasAttribute('src'))return;
+    hideMovie();
+    $('.media-warning').hidden=false;
+  }
+  movie.addEventListener('error',playbackError);
+  start.onclick=async()=>{
+    start.hidden=true;
+    movie.hidden=false;
+    movie.controls=true;
+    movie.src=$('.movie-save').href;
+    movie.focus({preventScroll:true});
+    try{await movie.play()}catch(e){if(e.name!=='AbortError')playbackError()}
+  };
+  movie.addEventListener('timeupdate',()=>{
+    if(!movie.hasAttribute('src'))return;
+    const n=Math.min(3,Math.floor(movie.currentTime/5));
+    if(stepNumber!==n)setStep(n);
+    explain(n);
+  });
+  movie.addEventListener('ended',()=>{start.hidden=false;movie.hidden=true;movie.controls=false});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)movie.pause()});
+  window.addEventListener('pagehide',()=>movie.pause());
+  if(window.IntersectionObserver){
+    new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting&&!document.fullscreenElement&&!movie.webkitDisplayingFullscreen&&!document.pictureInPictureElement)movie.pause();
+    }).observe($('.cinema'));
+  }
   const changeExample=index=>{
     activeExample=examples[index];
+    showCover(segments[index]);
     const {intro,files,steps,name,example,destination,estimate}=activeExample;
     $('.review>p').textContent=intro;
     const cta=$('.review .textlink');
@@ -167,5 +258,10 @@ function setupDemo(){
   };
   $('#step-next').onclick=()=>setStep((stepNumber+1)%activeExample.steps.length);
 
-  return directory?changeExample:group('#example-switch',changeExample);
+  if(directory)return changeExample;
+  const select=group('#example-switch',changeExample);
+  const requested=new URLSearchParams(location.search).get('demo');
+  const index=segments.findIndex(area=>area.id===requested);
+  if(index>0)select(index);
+  return select;
 }

@@ -21,7 +21,7 @@ ${section(0,'hero',`<div class="hero-view">
     <div class="hero-head"><div class="eyebrow mono">${hero.subject}</div>
     <h1>${hero.heading.join('<br>')}<em>.</em></h1></div>
     <div class="hero-desc"><p>${hero.intro}</p>
-      <div class="actions">${pill(directoryPath,ui.explore,'accent')}<button class="film-open">${pausedIcon}${ui.demo}</button></div>
+      <div class="actions">${pill(directoryPath,ui.explore,'accent')}<a class="film-open video-link" href="#plataforma">${pausedIcon}Ver vídeos</a></div>
     </div>
   </div>
   <div class="hero-bottom">
@@ -32,7 +32,7 @@ ${section(0,'hero',`<div class="hero-view">
 </div>`)}
 ${section(1,'journey',`<div class="story-view">
   ${storyImages()}
-  <div class="story-top">${tag(1)}<span class="mono">${ui.sim} &nbsp; / &nbsp; ${story.batch}</span></div>
+  <div class="story-top">${tag(1)}<button class="film-open lot-video" aria-label="${ui.demoTitle}">${pausedIcon}Ver sequência</button></div>
   ${storyCopy()}
   <div class="story-base"><span class="mono">${story.route}</span>${storyControls()}</div>
 </div>`)}
@@ -188,7 +188,7 @@ function tickFilm(now){
   if(filmTime>=duration)toggleFilm(false);else frame=requestAnimationFrame(tickFilm);
 }
 $('.playback').onclick=()=>toggleFilm(!playing);
-$('.film-open').onclick=()=>{
+$('.lot-video').onclick=()=>{
   if(!$('.slide',film))$('.viewer').innerHTML=storyImages();
   filmTime=0;film.showModal();showFrame();toggleFilm(!reduced);
 };

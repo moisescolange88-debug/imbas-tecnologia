@@ -8,7 +8,7 @@ export function marketingPage(page: 'inicio' | 'solucoes') {
   const description = isCatalog
     ? 'Conheça as soluções da IMBAS para advocacia, contabilidade, indústria, logística, empresas de serviços, marketplaces e fornecedores.'
     : 'IA e automação para escritórios de advocacia e contabilidade, empresas de serviços e indústrias com rastreamento IoT.'
-  const scripts = ['config', 'shared', ...(isCatalog ? ['solucoes'] : ['app', 'motion'])]
+  const scripts = ['config', 'simuladores', 'shared', ...(isCatalog ? ['solucoes'] : ['app', 'motion'])]
   const markup = `<!doctype html>
 <html lang="pt-BR">
 <head>

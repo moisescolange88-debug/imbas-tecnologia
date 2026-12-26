@@ -17,7 +17,7 @@ const servicePanel=area=>`
     <p>${area.intro}</p>
     <div class="actions">
       ${pill(link(area.contact),ui.diagnosis,'accent')}
-      <button type="button" class="example-link">${icon('layers',19)}${area.example}</button>
+      <button type="button" class="example-link">${icon('play',18)}Ver vídeo e simular</button>
     </div>
   </div>
   <div class="office-art">${pic(area.image,area.alt,true)}</div>
