@@ -44,8 +44,8 @@ window.startFlow=function(canvas){
       vec3 h=normalize(vec3(-.45,.8,1.));
       float d=max(0.,dot(N,h));
       float light=.13+.7*d*d+1.7*pow(d,13.);
-      vec3 col=M<.5?vec3(.15,.157,.18):M<1.5?vec3(.47,.49,.52):vec3(.74,.55,.37);
-      col=col*light + .23*vec3(.93,.24,.045)*max(0.,dot(N,vec3(.45,-.68,.2)));
+      vec3 col=M<.5?vec3(.15,.157,.18):M<1.5?vec3(.47,.49,.52):vec3(.60,.74,.37);
+      col=col*light + .23*vec3(.53,.93,.28)*max(0.,dot(N,vec3(.45,-.68,.2)));
       gl_FragColor=vec4(col*opacity,opacity);
     }`);
   const sparks=program(`
@@ -62,7 +62,7 @@ window.startFlow=function(canvas){
       vec2 r=gl_PointCoord-.5;
       float d=dot(r,r);
       float a=(exp(-d*25.)*.34+exp(-d*230.))*lum;
-      gl_FragColor=vec4(a,a*.49+max(0.,a-.51)*.5,a*.2+max(0.,a-.68),a*.75);
+      gl_FragColor=vec4(a*.64+max(0.,a-.51)*.5,a,a*.39+max(0.,a-.68),a*.75);
     }`);
   let geo=[];
   function box(x,y,z,w,h,d,mat){

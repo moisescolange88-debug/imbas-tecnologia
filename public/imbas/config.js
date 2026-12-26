@@ -1,7 +1,7 @@
 /* Edite aqui os textos, links, cenas e exemplos da apresentação. */
 window.IMBAS = {
   brand: { name: "IMBAS", division: "Tecnologia", motto: "Conhecimento que ilumina", place: "São Paulo, BR", timezone: "America/Sao_Paulo", year: 2026 },
-  theme: { bg:"#030303", ink:"#f6f6f5", muted:"#b7b7ba", accent:"#ff602a", line:"#ffffff28", panel:"#0e0f11" },
+  theme: { bg:"#030303", ink:"#f6f6f5", muted:"#b7b7ba", accent:"#d9fd78", line:"#ffffff28", panel:"#0e0f11" },
   urls: {
     base:"", portal:"/portal", contact:"/contato", quote:"/conhecimento/cotacao",
     docs:"/solucoes/gestao-documental", dossier:"/solucoes/dossie-societario", licensing:"/conhecimento/licenciamento",
@@ -33,7 +33,7 @@ window.IMBAS = {
     subject:"Inteligência artificial  /  Automação  /  IoT",
     heading:["Tecnologia","que move","negócios"],
     intro:"A IMBAS leva IA e automação a escritórios de advocacia e contabilidade e conecta a indústria com rastreamento IoT.",
-    art:"trace-hero-ring", alt:"Fluxos de microchips cruzam um anel de metal iluminado por feixes laranja."
+    art:"trace-hero-ring", alt:"Fluxos de microchips cruzam um anel de metal iluminado por feixes verdes."
   },
   story:{
     batch:"Lote IMB-028", route:"Campinas · Santos", duration:4.5, delivered:"Entrega confirmada", status:"Histórico do lote",
@@ -53,7 +53,7 @@ window.IMBAS = {
       title: "Da intimação à minuta.",
       intro: "A IMBAS usa IA para organizar intimações, comparar contratos e preparar minutas. O advogado confere cada sugestão no documento de origem antes de aprová-la.",
       image: "imbas-advocacia",
-      alt: "Balança de metal com detalhes em luz laranja sobre pastas de documentos.",
+      alt: "Balança de metal com detalhes em luz verde sobre pastas de documentos.",
       contact: "legalContact",
       example: "Ver análise de contrato",
       demo: "contratos",
@@ -153,7 +153,7 @@ window.IMBAS = {
       title: "Cada pedido com um responsável.",
       intro: "A IMBAS conecta os canais de atendimento aos sistemas da empresa. A IA identifica o pedido, reúne o histórico do cliente e prepara uma resposta para a equipe revisar.",
       image: "imbas-servicos",
-      alt: "Fone de atendimento com microfone e detalhes em laranja.",
+      alt: "Fone de atendimento com microfone e detalhes em verde.",
       demo: "chamados",
       example: "Ver triagem de chamado",
       services: [

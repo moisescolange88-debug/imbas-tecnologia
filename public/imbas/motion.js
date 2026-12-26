@@ -112,7 +112,7 @@ function makeGlobe(canvas,low){
   }
   function beacon(x,y,r,color){
     const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
-    gradient.addColorStop(0,color);gradient.addColorStop(1,'#ff5e1f00');
+    gradient.addColorStop(0,color);gradient.addColorStop(1,'#8ce66b00');
     point(x,y,r,gradient);
   }
   function arc(a,b,highlight,t){
@@ -130,8 +130,8 @@ function makeGlobe(canvas,low){
     ctx.stroke();
     const [x,y,z]=at(t%1);
     if(z<0)return;
-    if(highlight)beacon(x,y,.067*rad,'#ff5204df');
-    point(x,y,rad*(highlight?.008:.0038),highlight?'#fff':'#feb297');
+    if(highlight)beacon(x,y,.067*rad,'#8ce66bdf');
+    point(x,y,rad*(highlight?.008:.0038),highlight?'#fff':'#deff97');
   }
   return (time,scroll,selected)=>{
     const s=Math.min(1600,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,low?1:1.65)));
@@ -160,9 +160,9 @@ function makeGlobe(canvas,low){
     for(const [name,v] of Object.entries(city)){
       const [x,y,z]=project(v);if(z<0)continue;
       const hot=active.slice(0,2).includes(name);
-      beacon(x,y,rad*(hot?.105:.046),'#ff4200bf');point(x,y,rad*(hot?.011:.006),hot?'#ffcb97':C.theme.accent);
+      beacon(x,y,rad*(hot?.105:.046),'#8ce66bbf');point(x,y,rad*(hot?.011:.006),hot?'#eeffbc':C.theme.accent);
       if(hot){
-        ctx.strokeStyle='#ff8c5570';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,rad*(.03+.025*((time*.45)%1)),0,tau);ctx.stroke();
+        ctx.strokeStyle='#b9ff8570';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,rad*(.03+.025*((time*.45)%1)),0,tau);ctx.stroke();
         ctx.fillStyle='#fff';ctx.textAlign='left';
         ctx.font='400 '+Math.max(s*.019,12)+'px Mono, monospace';
         ctx.shadowColor='black';ctx.shadowBlur=6;

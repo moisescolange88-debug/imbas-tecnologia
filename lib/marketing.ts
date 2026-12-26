@@ -32,6 +32,18 @@ export function marketingPage(page: 'inicio' | 'solucoes') {
   ${scripts.map(file=>`<script defer src="/imbas/${file}.js"></script>`).join('\n  ')}
 </head>
 <body${isCatalog ? ' data-page="solutions"' : ''}>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="imbas-green" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="
+          .43 .66 -.09 0 0
+          .99 .01  0   0 0
+          .28 .07  .65 0 0
+          5   -5   0   0 0" result="green"/>
+        <feComposite in="green" in2="SourceGraphic" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
   <div id="app"></div>
   <noscript>
     <main style="padding:8vw">
